@@ -3,6 +3,10 @@
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist";
 
+/* Arquivos do banco (migrações e tipos gerados) não têm classes CSS: o Tailwind não precisa ler. */
+@source not "../supabase";
+@source not "./lib/database.types.ts";
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
