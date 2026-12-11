@@ -31,7 +31,7 @@ export default function Cadastro() {
 
   async function cadastrar(dados: Dados) {
     setErro('')
-    const { error } = await supabase.auth.signUp({
+    const { data, error } = await supabase.auth.signUp({
       email: dados.email,
       password: dados.senha,
       options: {
@@ -41,7 +41,9 @@ export default function Cadastro() {
       },
     })
     if (error) setErro(traduzirErroAuth(error))
-    else setEnviado(true)
+    // Sem confirmação de e-mail (decisão de 11/12), o Supabase já devolve a sessão: a guarda SoVisitante
+    // percebe e leva para "Cadastro recebido". A tela abaixo só aparece se a confirmação for religada no painel.
+    else if (!data.session) setEnviado(true)
   }
 
   if (enviado) {

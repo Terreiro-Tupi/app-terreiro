@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
-import { toast } from 'sonner'
 import { supabase } from '@/lib/supabase'
 import { enderecoDoSite } from '@/lib/sessao'
 import { traduzirErroAuth } from '@/lib/erros'
@@ -13,31 +12,16 @@ export default function Entrar() {
   const [email, setEmail] = useState('')
   const [senha, setSenha] = useState('')
   const [erro, setErro] = useState('')
-  const [naoConfirmado, setNaoConfirmado] = useState(false)
   const [enviando, setEnviando] = useState(false)
 
   async function entrar(e: FormEvent) {
     e.preventDefault()
     setErro('')
-    setNaoConfirmado(false)
     setEnviando(true)
     const { error } = await supabase.auth.signInWithPassword({ email, password: senha })
     setEnviando(false)
     // Deu certo: a guarda SoVisitante percebe a sessão nova e leva para a página pedida.
-    if (error) {
-      setErro(traduzirErroAuth(error))
-      setNaoConfirmado(error.code === 'email_not_confirmed')
-    }
-  }
-
-  async function reenviarConfirmacao() {
-    const { error } = await supabase.auth.resend({
-      type: 'signup',
-      email,
-      options: { emailRedirectTo: enderecoDoSite('/') },
-    })
-    if (error) toast.error(traduzirErroAuth(error))
-    else toast.success('Enviamos o link de confirmação de novo. Confira também a caixa de spam.')
+    if (error) setErro(traduzirErroAuth(error))
   }
 
   async function entrarComGoogle() {
@@ -77,11 +61,6 @@ export default function Entrar() {
           <p role="alert" className="text-sm text-red-600">
             {erro}
           </p>
-        )}
-        {naoConfirmado && (
-          <Button type="button" variant="link" className="h-auto p-0" onClick={reenviarConfirmacao}>
-            Reenviar o e-mail de confirmação
-          </Button>
         )}
         <Button type="submit" disabled={enviando}>
           {enviando ? 'Entrando…' : 'Entrar'}
