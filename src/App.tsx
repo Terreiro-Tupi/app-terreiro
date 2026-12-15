@@ -1,5 +1,5 @@
 import { lazy } from 'react'
-import { Route, Routes } from 'react-router'
+import { Navigate, Route, Routes } from 'react-router'
 import { RotaProtegida, SoAdmin, SoHierarquia, SoVisitante } from '@/componentes/Guardas'
 import Layout from '@/componentes/Layout'
 import Entrar from '@/paginas/Entrar'
@@ -13,12 +13,11 @@ import NaoEncontrada from '@/paginas/NaoEncontrada'
 import Membros from '@/paginas/admin/Membros'
 import Avisos from '@/paginas/Avisos'
 import Acervo from '@/paginas/Acervo'
-import Inicio from '@/paginas/Inicio'
-import Sobre from '@/paginas/Sobre'
+import Calendario from '@/paginas/Calendario'
+import Inicio from '@/paginas/inicio/Inicio'
 import Lista from '@/paginas/saberes/Lista'
 
-// O calendário (letras do cartaz) e o editor de texto só baixam quando a pessoa abre a página.
-const Calendario = lazy(() => import('@/paginas/Calendario'))
+// O editor de texto é pesado: só baixa quando a pessoa abre um texto.
 const Item = lazy(() => import('@/paginas/saberes/Item'))
 const Editar = lazy(() => import('@/paginas/saberes/Editar'))
 
@@ -28,7 +27,8 @@ export default function App() {
       <Route element={<Layout />}>
         {/* Abertas: visitantes e membros. */}
         <Route index element={<Inicio />} />
-        <Route path="sobre" element={<Sobre />} />
+        {/* Já foi uma página separada: o endereço antigo leva à parte certa da página inicial. */}
+        <Route path="sobre" element={<Navigate to="/#sobre" replace />} />
         <Route path="calendario" element={<Calendario />} />
         <Route path="saberes" element={<Lista />} />
         <Route path="saberes/:id" element={<Item />} />

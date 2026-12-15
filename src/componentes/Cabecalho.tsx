@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Link, NavLink, useLocation, useNavigate } from 'react-router'
+import { useEffect, useState } from 'react'
+import { Link, NavLink, matchPath, useLocation, useNavigate } from 'react-router'
 import { ChevronDownIcon, MenuIcon, XIcon } from 'lucide-react'
 import { cn } from 'cn'
 import emblema from '@/assets/emblema.webp'
@@ -12,10 +12,12 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 
-// O menu de todos, com ou sem login.
-const PAGINAS = [
-  { para: '/', nome: 'Início' },
-  { para: '/sobre', nome: 'Sobre' },
+type Pagina = { para: string; nome: string; parte?: string }
+
+// O menu de todos, com ou sem login. As que têm "parte" são âncoras da página inicial.
+const PAGINAS: Pagina[] = [
+  { para: '/', nome: 'Início', parte: 'topo' },
+  { para: '/#sobre', nome: 'Sobre', parte: 'sobre' },
   { para: '/calendario', nome: 'Calendário' },
   { para: '/saberes', nome: 'Saberes' },
   { para: '/acervo', nome: 'Acervo' },
@@ -27,6 +29,28 @@ const estilo = (ativo: boolean) =>
     ativo && 'bg-white/20 hover:bg-white/20',
   )
 
+/** A parte da página inicial que está na tela, para marcar no menu enquanto a pessoa rola. */
+function useParteNaTela(pathname: string) {
+  const [parte, setParte] = useState('topo')
+  useEffect(() => {
+    if (pathname !== '/') return
+    // A última parte que já passou de um terço da altura da tela. Procura as partes a cada medida, porque
+    // "Últimos textos" só aparece depois que os textos chegam do banco.
+    const medir = () => {
+      const partes = [...document.querySelectorAll('main > section[id]')]
+      setParte(partes.findLast((s) => s.getBoundingClientRect().top <= window.innerHeight / 3)?.id ?? 'topo')
+    }
+    medir()
+    window.addEventListener('scroll', medir, { passive: true })
+    window.addEventListener('resize', medir)
+    return () => {
+      window.removeEventListener('scroll', medir)
+      window.removeEventListener('resize', medir)
+    }
+  }, [pathname])
+  return parte
+}
+
 export default function Cabecalho() {
   const { sessao, carregando } = useSessao()
   const { data: perfil } = usePerfil()
@@ -35,9 +59,27 @@ export default function Cabecalho() {
   const { pathname } = useLocation()
   const [aberto, setAberto] = useState(false)
   const fechar = () => setAberto(false)
+  const parte = useParteNaTela(pathname)
+
+  const item = (p: Pagina) => {
+    const ativo = p.parte
+      ? pathname === '/' && parte === p.parte
+      : !!matchPath({ path: p.para, end: false }, pathname)
+    return (
+      <Link
+        key={p.para}
+        to={p.para}
+        onClick={fechar}
+        aria-current={ativo ? (p.parte ? 'location' : 'page') : undefined}
+        className={estilo(ativo)}
+      >
+        {p.nome}
+      </Link>
+    )
+  }
 
   // O que só aparece para quem entrou. Novas opções dos membros entram aqui.
-  const paginasDoMembro = [
+  const paginasDoMembro: Pagina[] = [
     ...(perfil?.status === 'ativo' ? [{ para: '/avisos', nome: 'Avisos' }] : []),
     ...(ehAdmin ? [{ para: '/membros', nome: 'Membros' }] : []),
   ]
@@ -45,7 +87,8 @@ export default function Cabecalho() {
 
   return (
     <header
-      className="sticky top-0 z-40 bg-primary text-primary-foreground"
+      // A sombra da mesma cor, para cima, cobre a linha de 1 px que aparece quando a rolagem para num meio pixel.
+      className="sticky top-0 z-40 bg-primary text-primary-foreground shadow-[0_-2px_0_var(--primary)]"
       onKeyDown={(e) => e.key === 'Escape' && fechar()}
     >
       <a
@@ -58,18 +101,14 @@ export default function Cabecalho() {
         <Link
           to="/"
           onClick={fechar}
-          className="flex min-h-11 items-center gap-2.5 text-lg leading-tight font-bold outline-none focus-visible:ring-2 focus-visible:ring-white"
+          className="flex min-h-11 items-center gap-2.5 font-heading text-xl leading-tight font-bold outline-none focus-visible:ring-2 focus-visible:ring-white xl:-ml-12 2xl:-ml-32"
         >
           <img src={emblema} width={176} height={176} alt="" className="size-11" />
           Filhos de Tupinambá
         </Link>
 
         <nav aria-label="Principal" className="hidden items-center gap-1 lg:flex">
-          {PAGINAS.map((p) => (
-            <NavLink key={p.para} to={p.para} end={p.para === '/'} className={({ isActive }) => estilo(isActive)}>
-              {p.nome}
-            </NavLink>
-          ))}
+          {PAGINAS.map(item)}
           {sessao ? (
             <DropdownMenu>
               <DropdownMenuTrigger className={estilo(paginasDoMembro.some((p) => p.para === pathname))}>
@@ -115,17 +154,7 @@ export default function Cabecalho() {
           aria-label="Principal"
           className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/20 pb-2 lg:hidden"
         >
-          {[...PAGINAS, ...paginasDoMembro].map((p) => (
-            <NavLink
-              key={p.para}
-              to={p.para}
-              end={p.para === '/'}
-              onClick={fechar}
-              className={({ isActive }) => estilo(isActive)}
-            >
-              {p.nome}
-            </NavLink>
-          ))}
+          {[...PAGINAS, ...paginasDoMembro].map(item)}
           <div className="mt-2 border-t border-white/20 pt-2">
             {sessao ? (
               <button

@@ -4,6 +4,7 @@ import '@fontsource-variable/open-sans'
 import type { Tables } from '@/lib/database.types'
 import { CASA, DIAS, HORARIOS } from '@/lib/casa'
 import { horaCurta } from '@/lib/datas'
+import { DIAS_SAGRADOS } from '@/lib/dias'
 import selo from '@/assets/selo.webp'
 
 type Evento = Tables<'eventos'>
@@ -21,11 +22,13 @@ export default function CartazDoMes({
   ano,
   mes,
   eventos,
+  comDiasSagrados,
   aoAbrir,
 }: {
   ano: number
   mes: number // 0 = janeiro
   eventos: Evento[]
+  comDiasSagrados: boolean
   aoAbrir?: (evento: Evento) => void // só para quem publica
 }) {
   const nomeDoMes = new Date(ano, mes).toLocaleDateString('pt-BR', { month: 'long' })
@@ -47,9 +50,9 @@ export default function CartazDoMes({
         <p className="text-center text-[3.26cqw] leading-[1.02] font-bold tracking-[.045em] whitespace-nowrap text-[#007930] uppercase">
           {CASA.nome}
         </p>
-        <h2 className="mt-[1.1cqw] text-center text-[2.53cqw] leading-[1.02] font-bold tracking-[.055em] whitespace-nowrap uppercase">
+        <h3 className="mt-[1.1cqw] [font-family:inherit] text-center text-[2.53cqw] leading-[1.02] font-bold tracking-[.055em] whitespace-nowrap uppercase">
           Agenda de giras {nomeDoMes} {ano}
-        </h2>
+        </h3>
         <div className="mt-[1.6cqw] flex items-center justify-between text-[1.7cqw] leading-[1.45] whitespace-nowrap">
           <div>
             <p className="font-bold uppercase">Dirigentes:</p>
@@ -98,6 +101,13 @@ export default function CartazDoMes({
                         {dia}
                       </span>
                     )}
+                    {comDiasSagrados &&
+                      DIAS_SAGRADOS.filter((s) => s.dia === dia && s.mes === mes + 1).map((s) => (
+                        // No verde do título, para não se misturar com a gira do mesmo dia.
+                        <p key={s.nome} className="mb-[.3cqw] text-[#007930]">
+                          {s.nome}
+                        </p>
+                      ))}
                     {dia &&
                       eventos
                         .filter((e) => new Date(e.inicio).getDate() === dia)

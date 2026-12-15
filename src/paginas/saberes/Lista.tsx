@@ -85,7 +85,7 @@ export default function Lista() {
                         className="size-24 shrink-0 rounded-full border-4 border-white/30"
                       />
                       <span className="flex min-w-0 flex-col gap-1">
-                        <span className="text-lg leading-snug font-bold wrap-anywhere uppercase">{i.titulo}</span>
+                        <span className="font-heading text-lg leading-snug font-bold wrap-anywhere uppercase">{i.titulo}</span>
                         {i.resumo && <span className="text-sm wrap-anywhere italic">{i.resumo}</span>}
                         {(i.status === 'rascunho' || i.nivel > 0) && (
                           <span className="flex gap-2">

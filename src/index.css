@@ -1,7 +1,9 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
+@import "@fontsource-variable/lora";
+@import "@fontsource-variable/nunito-sans";
+@import "@fontsource-variable/nunito-sans/wght-italic.css";
 @plugin "@tailwindcss/typography";
 
 /* Arquivos do banco (migrações e tipos gerados) não têm classes CSS: o Tailwind não precisa ler. */
@@ -11,8 +13,9 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-heading: var(--font-sans);
-    --font-sans: 'Geist Variable', sans-serif;
+    /* Lora nos títulos, Nunito Sans nos textos. O calendário usa as letras do cartaz (CartazDoMes). */
+    --font-heading: 'Lora Variable', serif;
+    --font-sans: 'Nunito Sans Variable', sans-serif;
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -131,5 +134,8 @@
     }
   html {
     @apply font-sans;
+    }
+  h1, h2, h3 {
+    @apply font-heading;
     }
 }
