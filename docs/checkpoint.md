@@ -1,0 +1,174 @@
+# Checkpoint do site
+
+Retrato do que está no ar em <https://app.terreirotupi.com.br>, conferido no site e no banco em 15/12/2026 (commit `61a39ce`).
+
+## Resumo
+
+É o site do Terreiro de Umbanda Filhos de Tupinambá: informativo, em formato de blog e aberto a qualquer visitante, sem login. Quem cria conta entra como Filho e vê também os avisos. A hierarquia e os administradores publicam textos, eventos e avisos pelo próprio site.
+
+| Parte | Situação |
+|---|---|
+| Páginas abertas, cadastro e login com e-mail e senha | Funcionando |
+| Agenda de giras | Funcionando, com dezembro de 2026 preenchido |
+| Saberes | Pronto para receber textos; nenhum publicado |
+| Acervo | Só a estrutura: as três partes dizem "Em preparação" |
+| Entrar com Google | Não funciona (ver [O que falta](#o-que-falta)) |
+
+## Páginas
+
+### Abertas a todos
+
+| Endereço | O que mostra |
+|---|---|
+| `/` | Página única: selo e nome da casa, **Sobre**, agenda de giras do mês, **Últimos textos** e **Como chegar** (mapa) |
+| `/calendario` | O cartaz da agenda, com as giras e os dias dos orixás e das linhas |
+| `/saberes` | Textos separados por divisão, com um mini menu para ver todas ou só uma |
+| `/saberes/:id` | Leitura de um texto |
+| `/acervo` | Giras externas, Apostila de pontos e Livros |
+| `/privacidade` | Política de Privacidade, em versão provisória |
+
+Detalhes que valem para todas:
+
+- **Menu:** Início, Sobre, Calendário, Saberes, Acervo e Login/Cadastro. Início e Sobre deslizam até a parte certa da página principal; os outros abrem páginas próprias.
+- **Últimos textos** mostra os três mais novos e só aparece quando há texto publicado.
+- **Mapa** aparece só na página principal.
+
+### Agenda de giras
+
+- Tem o desenho do cartaz mensal da casa e mostra sempre o mês atual. Os meses seguintes aparecem embaixo quando já têm algum evento.
+- Os horários de costume ficam no alto das colunas: quarta e sexta às 19:30, sábado às 16:00. Um evento em outro horário mostra a própria hora.
+- Evento gravado às 00:00 significa "horário não informado".
+- Local e descrição do evento, quando existem, aparecem abaixo do cartaz.
+
+Dias escritos em verde na página Calendário, todo ano:
+
+| Orixás | Linhas |
+|---|---|
+| Oxóssi 20/01 · Iemanjá 02/02 · Ogum 23/04 | Pretos Velhos 13/05 |
+| Nanã 26/07 · Obaluaê 16/08 · Xangô 30/09 | Exus 13/06 |
+| Iansã 04/12 · Oxum 08/12 · Oxalá 25/12 | Erês 27/09 |
+
+### Divisões de Saberes
+
+Amalás, Orientações, Banhos, Ervas, Orações, Curimba e Itãs. Ervas e Banhos têm uma ficha própria, além do texto:
+
+- **Ervas:** nomes populares, orixá ou linha, usos e cuidados.
+- **Banhos:** finalidade, ervas, modo de preparo e quando fazer.
+
+### Conta
+
+| Endereço | O que faz |
+|---|---|
+| `/entrar` | Entrada com e-mail e senha, ou com Google |
+| `/cadastro` | Nome, e-mail, senha (8 caracteres ou mais) e aceite do termo |
+| `/esqueci-senha` e `/nova-senha` | Troca de senha por um link enviado por e-mail |
+| `/consentimento` | Pede o aceite do termo a quem ainda não aceitou |
+| `/aguardando` | Aviso para quem está com o acesso suspenso |
+
+O cadastro entra direto: não pede confirmação de e-mail nem aprovação, e a conta nasce com o cargo Filho.
+
+### Para quem entrou
+
+No lugar de Login/Cadastro aparece o nome da pessoa, com um menu próprio.
+
+| Endereço | Quem abre | O que faz |
+|---|---|---|
+| `/avisos` | Todos os membros ativos | Lista de avisos, com os fixados no topo |
+| `/saberes/novo` e `/saberes/:id/editar` | Hierarquia e administradores | Escrever e editar textos |
+| `/membros` | Administradores | Trocar cargo, bloquear e reativar pessoas |
+
+Os botões de criar e editar eventos ficam no próprio cartaz, para quem pode publicar.
+
+## Quem pode o quê
+
+| Cargo | Lê | Cria e edita | Publica textos | Apaga e cuida de membros |
+|---|---|---|---|---|
+| Visitante | O que está aberto | Não | Não | Não |
+| Filho | O aberto, o dos filhos e os avisos | Não | Não | Não |
+| Hierarquia | Tudo | Textos (como rascunho), eventos e avisos | Não | Não |
+| Pai de santo e Administrador | Tudo | Tudo | Sim | Sim |
+
+- **Textos** têm três alcances: aberto a visitantes, só filhos ou só hierarquia. Em Saberes, a escolha combinada é sempre **"Aberto (visitantes também)"**.
+- **Texto publicado** editado pela hierarquia volta a ser rascunho até um administrador publicar de novo.
+- **Eventos** podem ser abertos a todos ou só para membros. Eventos e avisos entram no ar assim que são salvos.
+- **Conta bloqueada** vê só o que um visitante vê.
+
+Essas regras valem no banco, e não apenas na tela: mesmo um pedido feito por fora do site é recusado.
+
+## Visual
+
+- **Cor:** verde oliva `#4b5a28` no cabeçalho, nos botões e nas marcações.
+- **Letras:** Lora nos títulos e Nunito Sans nos textos. O cartaz usa Glacial Indifference e Open Sans.
+- **Logo:** selo completo no início, desenho central no cabeçalho, e arco com espadas no ícone da aba.
+
+O site foi desenhado para o computador. No celular, o cabeçalho vira um botão de menu, mas as páginas não têm desenho próprio para telas pequenas.
+
+## Como funciona por dentro
+
+| Peça | O que faz |
+|---|---|
+| React, Vite, TypeScript, Tailwind e shadcn/ui | O site |
+| Supabase (São Paulo) | Banco de dados e login |
+| Resend | Envia os e-mails de troca de senha |
+| Cloudflare | Publica o site e cuida do domínio |
+| Google Maps | Mapa da página principal, sem chave de acesso |
+
+Todo envio para a `main` no GitHub é publicado sozinho em cerca de dois minutos.
+
+### Banco de dados
+
+Nove tabelas, todas com as regras de acesso (RLS) ligadas.
+
+| Tabela | Guarda | Em uso |
+|---|---|---|
+| `perfis` | Nome, situação, cargo e data do aceite de cada pessoa | Sim |
+| `cargos` | Filho, Hierarquia, Pai de santo e Administrador | Sim |
+| `categorias` | As sete divisões de Saberes | Sim |
+| `conteudos` | Textos de Saberes | Sim, ainda vazia |
+| `eventos` | Agenda de giras | Sim |
+| `avisos` | Avisos para membros | Sim, ainda vazia |
+| `albuns` e `fotos` | Fotos das giras | Não, falta a tela |
+| `inscricoes_push` | Notificações | Não, falta a tela |
+
+O visitante sem login só lê `categorias`, `conteudos` e `eventos`, e só o que está aberto.
+
+### Onde fica cada coisa
+
+| Para mudar | Arquivo |
+|---|---|
+| Dirigentes, endereço, Instagram, horários e ponto do mapa | `src/lib/casa.ts` |
+| Resumo e história da casa | `src/paginas/inicio/Sobre.tsx` |
+| Dias dos orixás e das linhas | `src/lib/dias.ts` |
+| Desenho do cartaz | `src/componentes/CartazDoMes.tsx` |
+| Fichas de ervas e banhos | `src/lib/saberes.ts` |
+| Partes do Acervo | `src/paginas/Acervo.tsx` |
+| Itens do menu | `src/componentes/Cabecalho.tsx` |
+| Termo de aceite | `src/componentes/TextoConsentimento.tsx` |
+| Cores e letras | `src/index.css` |
+| Endereços das páginas | `src/App.tsx` |
+
+Cuidados:
+
+- O resumo em `Sobre.tsx` repete dirigentes, endereço e horários por extenso. Ao mudar `casa.ts`, mude lá também.
+- As divisões de Saberes ficam no banco. Para criar ou tirar uma, é preciso uma migração.
+- Toda mudança no banco é um arquivo novo em `supabase/migrations/`, aplicado com `npx supabase db push --remote`. Arquivo já aplicado não se edita.
+- Depois de mudar tabelas, gere os tipos de novo: `npx supabase gen types typescript --remote --schema public > src/lib/database.types.ts`.
+
+Para rodar no computador, veja o [README](../README.md).
+
+## O que falta
+
+**Conteúdo da casa**
+
+- História da casa, em Sobre.
+- Primeiros textos de Saberes.
+- Fotos e vídeos, apostila de pontos e livros, em Acervo.
+- Dias de Caboclos, Boiadeiros e Ciganos, que variam de casa para casa.
+- Foto própria em cada texto. Hoje aparece o emblema da casa.
+
+**Acertos**
+
+- **Entrar com Google:** o Google recusa com `redirect_uri_mismatch`. Falta cadastrar no painel do Google o endereço de retorno `https://qartummeuozkeilgkicn.supabase.co/auth/v1/callback` e publicar o app lá.
+- **Política de Privacidade:** escrever o texto definitivo, citando o mapa do Google.
+- **Termo de aceite:** diz que as fotos são "para uso exclusivo dos membros". Precisa mudar antes da primeira foto aberta no Acervo.
+- **Endereço sem `app.`:** `terreirotupi.com.br` e `www` não abrem. Falta o redirecionamento na Cloudflare.
