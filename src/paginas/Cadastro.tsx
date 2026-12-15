@@ -42,7 +42,7 @@ export default function Cadastro() {
     })
     if (error) setErro(traduzirErroAuth(error))
     // Sem confirmação de e-mail (decisão de 11/12), o Supabase já devolve a sessão: a guarda SoVisitante
-    // percebe e leva para "Cadastro recebido". A tela abaixo só aparece se a confirmação for religada no painel.
+    // percebe e leva para o início. A tela abaixo só aparece se a confirmação for religada no painel.
     else if (!data.session) setEnviado(true)
   }
 
@@ -51,8 +51,8 @@ export default function Cadastro() {
       <TelaCentral titulo="Confira seu e-mail">
         <div className="flex flex-col gap-4 text-sm">
           <p>
-            Enviamos um link de confirmação para o seu e-mail. Confira também a caixa de spam. Depois de confirmar,
-            aguarde a aprovação do seu cadastro.
+            Enviamos um link de confirmação para o seu e-mail. Confira também a caixa de spam. Depois de confirmar, é
+            só entrar.
           </p>
           <Link to="/entrar" className="text-center underline">
             Voltar para Entrar
