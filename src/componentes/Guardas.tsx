@@ -1,6 +1,6 @@
 import { Navigate, Outlet, useLocation } from 'react-router'
 import { Button } from '@/components/ui/button'
-import { sair, usePerfil, useSessao } from '@/lib/sessao'
+import { sair, useEhAdmin, usePerfil, usePodePublicar, useSessao } from '@/lib/sessao'
 
 export const Carregando = () => <p className="p-6 text-muted-foreground">Carregando…</p>
 
@@ -43,11 +43,9 @@ export function SoVisitante() {
 }
 
 export function SoHierarquia() {
-  const { data } = usePerfil()
-  return data?.cargo?.pode_publicar || data?.cargo?.eh_admin ? <Outlet /> : <Navigate to="/" replace />
+  return usePodePublicar() ? <Outlet /> : <Navigate to="/" replace />
 }
 
 export function SoAdmin() {
-  const { data } = usePerfil()
-  return data?.cargo?.eh_admin ? <Outlet /> : <Navigate to="/" replace />
+  return useEhAdmin() ? <Outlet /> : <Navigate to="/" replace />
 }

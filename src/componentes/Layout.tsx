@@ -1,68 +1,40 @@
-import { Link, NavLink, Outlet } from 'react-router'
-import { useQuery } from '@tanstack/react-query'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { supabase } from '@/lib/supabase'
-import { sair, usePerfil } from '@/lib/sessao'
+import { Suspense } from 'react'
+import { Link, Navigate, Outlet, useLocation } from 'react-router'
+import { cn } from 'cn'
+import { usePerfil } from '@/lib/sessao'
+import Cabecalho from '@/componentes/Cabecalho'
+import { Carregando } from '@/componentes/Guardas'
+import ErroDePagina from '@/componentes/ErroDePagina'
 
+// Páginas que abrem mesmo para quem entrou e ainda não aceitou o termo.
+const SEM_ACEITE = ['/consentimento', '/privacidade', '/nova-senha']
+
+/** Moldura de todo o site, para visitantes e para quem entrou. */
 export default function Layout() {
   const { data: perfil } = usePerfil()
-  const ehAdmin = !!perfil?.cargo?.eh_admin
-  const link = ({ isActive }: { isActive: boolean }) => (isActive ? 'font-semibold underline' : 'hover:underline')
+  const { pathname } = useLocation()
 
-  // Quantos cadastros esperam aprovação: aparece ao lado de "Membros", só para o administrador.
-  const pendentes = useQuery({
-    queryKey: ['pendentes'],
-    enabled: ehAdmin,
-    queryFn: async () => {
-      const { count, error } = await supabase
-        .from('perfis')
-        .select('id', { count: 'exact', head: true })
-        .eq('status', 'pendente')
-      if (error) throw error
-      return count ?? 0
-    },
-  })
+  // Quem entra pelo Google ainda não aceitou o termo: pede antes de qualquer página, inclusive as abertas.
+  if (perfil && !perfil.consentiu_em && !SEM_ACEITE.includes(pathname)) return <Navigate to="/consentimento" replace />
 
   return (
-    <div className="min-h-dvh">
-      <header className="border-b">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-2 p-3">
-          <Link to="/" className="font-semibold">
-            Terreiro Filhos de Tupinambá
-          </Link>
-          <Button size="sm" variant="ghost" className="ml-auto sm:order-last" onClick={() => sair()}>
-            Sair
-          </Button>
-          <nav className="flex w-full flex-wrap items-center gap-3 text-sm sm:w-auto">
-            <NavLink to="/" end className={link}>
-              Avisos
-            </NavLink>
-            <NavLink to="/agenda" className={link}>
-              Agenda
-            </NavLink>
-            <NavLink to="/acervo" className={link}>
-              Acervo
-            </NavLink>
-            <NavLink to="/galeria" className={link}>
-              Galeria
-            </NavLink>
-            {ehAdmin && (
-              <NavLink to="/membros" className={link}>
-                Membros
-                {!!pendentes.data && (
-                  <Badge className="ml-1" aria-label={`${pendentes.data} aguardando aprovação`}>
-                    {pendentes.data}
-                  </Badge>
-                )}
-              </NavLink>
-            )}
-          </nav>
-        </div>
-      </header>
-      <main className="mx-auto max-w-5xl">
-        <Outlet />
+    <div className="flex min-h-dvh flex-col">
+      <Cabecalho />
+      {/* O início e o calendário definem a própria largura. */}
+      <main id="conteudo" tabIndex={-1} className={cn('flex-1 outline-none', !['/', '/calendario'].includes(pathname) && 'mx-auto w-full max-w-5xl')}>
+        {/* A key faz o aviso de erro sumir ao mudar de página. */}
+        <ErroDePagina key={pathname}>
+          <Suspense fallback={<Carregando />}>
+            <Outlet />
+          </Suspense>
+        </ErroDePagina>
       </main>
+      <footer className="border-t p-4 text-center text-sm text-muted-foreground">
+        Terreiro de Umbanda Filhos de Tupinambá ·{' '}
+        <Link to="/privacidade" className="underline">
+          Política de Privacidade
+        </Link>
+      </footer>
     </div>
   )
 }

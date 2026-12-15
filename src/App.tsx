@@ -1,5 +1,6 @@
+import { lazy } from 'react'
 import { Route, Routes } from 'react-router'
-import { RotaProtegida, SoAdmin, SoVisitante } from '@/componentes/Guardas'
+import { RotaProtegida, SoAdmin, SoHierarquia, SoVisitante } from '@/componentes/Guardas'
 import Layout from '@/componentes/Layout'
 import Entrar from '@/paginas/Entrar'
 import Cadastro from '@/paginas/Cadastro'
@@ -8,34 +9,54 @@ import NovaSenha from '@/paginas/NovaSenha'
 import Consentimento from '@/paginas/Consentimento'
 import Aguardando from '@/paginas/Aguardando'
 import Privacidade from '@/paginas/Privacidade'
-import EmBreve from '@/paginas/EmBreve'
 import NaoEncontrada from '@/paginas/NaoEncontrada'
 import Membros from '@/paginas/admin/Membros'
+import Avisos from '@/paginas/Avisos'
+import Acervo from '@/paginas/Acervo'
+import Inicio from '@/paginas/Inicio'
+import Sobre from '@/paginas/Sobre'
+import Lista from '@/paginas/saberes/Lista'
+
+// O calendário (letras do cartaz) e o editor de texto só baixam quando a pessoa abre a página.
+const Calendario = lazy(() => import('@/paginas/Calendario'))
+const Item = lazy(() => import('@/paginas/saberes/Item'))
+const Editar = lazy(() => import('@/paginas/saberes/Editar'))
 
 export default function App() {
   return (
     <Routes>
-      <Route element={<SoVisitante />}>
-        <Route path="/entrar" element={<Entrar />} />
-        <Route path="/cadastro" element={<Cadastro />} />
-        <Route path="/esqueci-senha" element={<EsqueciSenha />} />
-      </Route>
-      <Route path="/nova-senha" element={<NovaSenha />} />
-      <Route path="/consentimento" element={<Consentimento />} />
-      <Route path="/aguardando" element={<Aguardando />} />
-      <Route path="/privacidade" element={<Privacidade />} />
-      <Route element={<RotaProtegida />}>
-        <Route element={<Layout />}>
-          {/* Avisos, agenda e acervo chegam na Fase 8; galeria, na Fase 9. */}
-          <Route index element={<EmBreve titulo="Avisos" />} />
-          <Route path="agenda" element={<EmBreve titulo="Agenda" />} />
-          <Route path="acervo" element={<EmBreve titulo="Acervo" />} />
-          <Route path="galeria" element={<EmBreve titulo="Galeria" />} />
+      <Route element={<Layout />}>
+        {/* Abertas: visitantes e membros. */}
+        <Route index element={<Inicio />} />
+        <Route path="sobre" element={<Sobre />} />
+        <Route path="calendario" element={<Calendario />} />
+        <Route path="saberes" element={<Lista />} />
+        <Route path="saberes/:id" element={<Item />} />
+        <Route path="acervo" element={<Acervo />} />
+        <Route path="privacidade" element={<Privacidade />} />
+
+        {/* Conta. */}
+        <Route element={<SoVisitante />}>
+          <Route path="entrar" element={<Entrar />} />
+          <Route path="cadastro" element={<Cadastro />} />
+          <Route path="esqueci-senha" element={<EsqueciSenha />} />
+        </Route>
+        <Route path="nova-senha" element={<NovaSenha />} />
+        <Route path="consentimento" element={<Consentimento />} />
+        <Route path="aguardando" element={<Aguardando />} />
+
+        {/* Só membros ativos. */}
+        <Route element={<RotaProtegida />}>
+          <Route path="avisos" element={<Avisos />} />
+          <Route element={<SoHierarquia />}>
+            <Route path="saberes/novo" element={<Editar />} />
+            <Route path="saberes/:id/editar" element={<Editar />} />
+          </Route>
           <Route element={<SoAdmin />}>
             <Route path="membros" element={<Membros />} />
           </Route>
-          <Route path="*" element={<NaoEncontrada />} />
         </Route>
+        <Route path="*" element={<NaoEncontrada />} />
       </Route>
     </Routes>
   )

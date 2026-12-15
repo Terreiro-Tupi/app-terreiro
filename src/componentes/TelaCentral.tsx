@@ -12,7 +12,7 @@ export default function TelaCentral({
   children: ReactNode
 }) {
   return (
-    <div className="flex min-h-svh flex-col items-center justify-center gap-6 p-4">
+    <div className="flex flex-col items-center gap-6 px-4 py-12 sm:py-20">
       <p className="text-center text-sm font-medium text-muted-foreground">Terreiro de Umbanda Filhos de Tupinambá</p>
       <Card className="w-full max-w-sm">
         <CardHeader>

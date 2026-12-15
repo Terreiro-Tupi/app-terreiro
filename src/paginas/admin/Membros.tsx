@@ -58,7 +58,6 @@ export default function Membros() {
         return resto
       })
       qc.invalidateQueries({ queryKey: ['membros'] })
-      qc.invalidateQueries({ queryKey: ['pendentes'] })
     },
     onError: (e) => toast.error(e.message),
   })

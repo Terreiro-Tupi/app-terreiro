@@ -1,0 +1,12 @@
+// Informações da casa, iguais às do cartaz mensal da agenda de giras.
+export const CASA = {
+  nome: 'Terreiro de Umbanda Filhos de Tupinambá',
+  dirigentes: ['Pai Edson de Oxóssi', 'Mãe Mariana de Iansã', 'Pai Rafa de Oxum'],
+  endereco: 'Rua Santa Fé, 80 – CIC – Curitiba/PR',
+  instagram: 'terreiro.filhosdetupinamba',
+}
+
+export const DIAS = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado']
+
+/** Horário de costume das giras, por dia da semana (0 = domingo). */
+export const HORARIOS: Record<number, string> = { 3: '19:30', 5: '19:30', 6: '16:00' }

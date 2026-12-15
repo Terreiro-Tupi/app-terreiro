@@ -213,6 +213,7 @@ export type Database = {
           id: string
           inicio: string
           local: string | null
+          publico: boolean
           tipo: string
           titulo: string
         }
@@ -225,6 +226,7 @@ export type Database = {
           id?: string
           inicio: string
           local?: string | null
+          publico?: boolean
           tipo: string
           titulo: string
         }
@@ -236,6 +238,7 @@ export type Database = {
           id?: string
           inicio?: string
           local?: string | null
+          publico?: boolean
           tipo?: string
           titulo?: string
         }

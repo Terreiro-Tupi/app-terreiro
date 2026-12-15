@@ -26,3 +26,13 @@ export function traduzirErroAuth(erro: AuthError | null): string {
   console.error(erro)
   return 'Não foi possível concluir agora. Tente de novo em instantes.'
 }
+
+/** Traduz os erros ao ler ou gravar no banco. */
+export function traduzirErroDados(erro: Error & { code?: string }): string {
+  // 42501: o RLS recusou. PGRST116: o RLS escondeu a linha, então nada foi alterado.
+  if (erro.code === '42501' || erro.code === 'PGRST116') return 'Você não tem permissão para fazer isso.'
+  if (/failed to fetch|networkerror|load failed/i.test(erro.message))
+    return 'Sem conexão com o servidor. Verifique a internet e tente de novo.'
+  console.error(erro)
+  return 'Não foi possível concluir agora. Tente de novo em instantes.'
+}

@@ -26,6 +26,17 @@ export function usePerfil() {
   })
 }
 
+/** Hierarquia, pai de santo e administrador. É só para mostrar ou esconder botões: quem barra de verdade é o banco (RLS). */
+export function usePodePublicar() {
+  const { data } = usePerfil()
+  return !!(data?.cargo?.pode_publicar || data?.cargo?.eh_admin)
+}
+
+export function useEhAdmin() {
+  const { data } = usePerfil()
+  return !!data?.cargo?.eh_admin
+}
+
 /** Sai só deste aparelho. O padrão do Supabase ("global") desconectaria todos os aparelhos da pessoa. */
 export function sair() {
   return supabase.auth.signOut({ scope: 'local' })
