@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { supabase } from '@/lib/supabase'
-import { enderecoDoSite } from '@/lib/sessao'
 import { traduzirErroAuth } from '@/lib/erros'
 import TelaCentral from '@/componentes/TelaCentral'
 import { Button } from '@/components/ui/button'
@@ -21,14 +20,6 @@ export default function Entrar() {
     const { error } = await supabase.auth.signInWithPassword({ email, password: senha })
     setEnviando(false)
     // Deu certo: a guarda SoVisitante percebe a sessão nova e leva para a página pedida.
-    if (error) setErro(traduzirErroAuth(error))
-  }
-
-  async function entrarComGoogle() {
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: { redirectTo: enderecoDoSite('/') },
-    })
     if (error) setErro(traduzirErroAuth(error))
   }
 
@@ -64,9 +55,6 @@ export default function Entrar() {
         )}
         <Button type="submit" disabled={enviando}>
           {enviando ? 'Entrando…' : 'Entrar'}
-        </Button>
-        <Button type="button" variant="outline" onClick={entrarComGoogle}>
-          Entrar com Google
         </Button>
         <div className="flex justify-between text-sm">
           <Link to="/cadastro" className="underline">

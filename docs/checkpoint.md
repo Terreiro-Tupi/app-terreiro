@@ -1,6 +1,6 @@
 # Checkpoint do site
 
-Retrato do que está no ar em <https://app.terreirotupi.com.br>, conferido no site e no banco em 15/12/2026 (commit `61a39ce`).
+Retrato do que está no ar em <https://app.terreirotupi.com.br>, conferido no site e no banco em 15/12/2026.
 
 ## Resumo
 
@@ -12,7 +12,6 @@ Retrato do que está no ar em <https://app.terreirotupi.com.br>, conferido no si
 | Agenda de giras | Funcionando, com dezembro de 2026 preenchido |
 | Saberes | Pronto para receber textos; nenhum publicado |
 | Acervo | Só a estrutura: as três partes dizem "Em preparação" |
-| Entrar com Google | Não funciona (ver [O que falta](#o-que-falta)) |
 
 ## Páginas
 
@@ -25,7 +24,7 @@ Retrato do que está no ar em <https://app.terreirotupi.com.br>, conferido no si
 | `/saberes` | Textos separados por divisão, com um mini menu para ver todas ou só uma |
 | `/saberes/:id` | Leitura de um texto |
 | `/acervo` | Giras externas, Apostila de pontos e Livros |
-| `/privacidade` | Política de Privacidade, em versão provisória |
+| `/privacidade` | Política de Privacidade: quais dados o site guarda, quem vê e como pedir para apagar |
 
 Detalhes que valem para todas:
 
@@ -59,7 +58,7 @@ Amalás, Orientações, Banhos, Ervas, Orações, Curimba e Itãs. Ervas e Banho
 
 | Endereço | O que faz |
 |---|---|
-| `/entrar` | Entrada com e-mail e senha, ou com Google |
+| `/entrar` | Entrada com e-mail e senha |
 | `/cadastro` | Nome, e-mail, senha (8 caracteres ou mais) e aceite do termo |
 | `/esqueci-senha` e `/nova-senha` | Troca de senha por um link enviado por e-mail |
 | `/consentimento` | Pede o aceite do termo a quem ainda não aceitou |
@@ -110,7 +109,7 @@ O site foi desenhado para o computador. No celular, o cabeçalho vira um botão 
 | React, Vite, TypeScript, Tailwind e shadcn/ui | O site |
 | Supabase (São Paulo) | Banco de dados e login |
 | Resend | Envia os e-mails de troca de senha |
-| Cloudflare | Publica o site e cuida do domínio |
+| Cloudflare | Publica o site, cuida do domínio e conta as visitas, sem cookies |
 | Google Maps | Mapa da página principal, sem chave de acesso |
 
 Todo envio para a `main` no GitHub é publicado sozinho em cerca de dois minutos.
@@ -144,12 +143,14 @@ O visitante sem login só lê `categorias`, `conteudos` e `eventos`, e só o que
 | Partes do Acervo | `src/paginas/Acervo.tsx` |
 | Itens do menu | `src/componentes/Cabecalho.tsx` |
 | Termo de aceite | `src/componentes/TextoConsentimento.tsx` |
+| Política de Privacidade e e-mail de contato | `src/paginas/Privacidade.tsx` |
 | Cores e letras | `src/index.css` |
 | Endereços das páginas | `src/App.tsx` |
 
 Cuidados:
 
 - O resumo em `Sobre.tsx` repete dirigentes, endereço e horários por extenso. Ao mudar `casa.ts`, mude lá também.
+- A Política de Privacidade descreve o que o site faz. Ao ligar algo novo que use dados de pessoas (fotos, notificações, outro serviço), atualize o texto e a data.
 - As divisões de Saberes ficam no banco. Para criar ou tirar uma, é preciso uma migração.
 - Toda mudança no banco é um arquivo novo em `supabase/migrations/`, aplicado com `npx supabase db push --remote`. Arquivo já aplicado não se edita.
 - Depois de mudar tabelas, gere os tipos de novo: `npx supabase gen types typescript --remote --schema public > src/lib/database.types.ts`.
@@ -168,7 +169,6 @@ Para rodar no computador, veja o [README](../README.md).
 
 **Acertos**
 
-- **Entrar com Google:** o Google recusa com `redirect_uri_mismatch`. Falta cadastrar no painel do Google o endereço de retorno `https://qartummeuozkeilgkicn.supabase.co/auth/v1/callback` e publicar o app lá.
-- **Política de Privacidade:** escrever o texto definitivo, citando o mapa do Google.
+- **Entrar com Google:** o site não oferece. Para oferecer, falta cadastrar no painel do Google o endereço de retorno `https://qartummeuozkeilgkicn.supabase.co/auth/v1/callback`, publicar o app lá e pôr o botão em `src/paginas/Entrar.tsx`.
 - **Termo de aceite:** diz que as fotos são "para uso exclusivo dos membros". Precisa mudar antes da primeira foto aberta no Acervo.
 - **Endereço sem `app.`:** `terreirotupi.com.br` e `www` não abrem. Falta o redirecionamento na Cloudflare.
