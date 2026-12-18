@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Material da casa: fica só neste computador (o repositório é público)
+/CURIMBA TERREIRO/
+/conteudo/

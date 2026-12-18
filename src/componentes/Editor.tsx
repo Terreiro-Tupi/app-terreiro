@@ -1,4 +1,5 @@
 import { EditorContent, useEditor, type JSONContent } from '@tiptap/react'
+import { Fragment, Slice, type ResolvedPos } from '@tiptap/pm/model'
 import StarterKit from '@tiptap/starter-kit'
 import { Button } from '@/components/ui/button'
 
@@ -12,6 +13,26 @@ const extensoes = (editavel: boolean) => [
   }),
 ]
 
+/** Texto colado sem formatação (WhatsApp, Bloco de Notas): cada verso fica na sua linha e a linha em branco separa
+ * as estrofes. O padrão do editor faz um parágrafo de cada linha e ignora as linhas em branco. */
+function lerTextoColado(texto: string, contexto: ResolvedPos) {
+  const { schema } = contexto.doc.type
+  const estrofes = texto
+    .replace(/\r\n?/g, '\n')
+    .replace(/^\n+|\n+$/g, '')
+    .split(/\n(?:[^\S\n]*\n)+/)
+  const paragrafos = estrofes.map((estrofe) =>
+    schema.nodes.paragraph.create(
+      null,
+      estrofe.split('\n').flatMap((verso, i) => [
+        ...(i > 0 ? [schema.nodes.hardBreak.create()] : []),
+        ...(verso ? [schema.text(verso, contexto.marks())] : []),
+      ]),
+    ),
+  )
+  return new Slice(Fragment.from(paragrafos), 1, 1)
+}
+
 type Props = {
   inicial: JSONContent | null
   aoMudar: (json: JSONContent, texto: string) => void
@@ -23,7 +44,10 @@ export function EditorTexto({ inicial, aoMudar, rotuloId }: Props) {
     extensions: extensoes(true),
     content: inicial,
     shouldRerenderOnTransaction: true,
-    editorProps: { attributes: { role: 'textbox', 'aria-multiline': 'true', 'aria-labelledby': rotuloId } },
+    editorProps: {
+      attributes: { role: 'textbox', 'aria-multiline': 'true', 'aria-labelledby': rotuloId },
+      clipboardTextParser: lerTextoColado,
+    },
     onUpdate: ({ editor }) => aoMudar(editor.getJSON(), editor.getText()),
   })
   if (!editor) return null
