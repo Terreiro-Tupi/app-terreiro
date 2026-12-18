@@ -1,21 +1,11 @@
 import { useQuery } from '@tanstack/react-query'
 import { supabase } from './supabase'
+import type { Json } from './database.types'
 
-// Campos extras de cada categoria; categorias sem entrada usam só título, resumo e texto.
-// Para criar outra ficha, acrescente uma entrada com o slug da categoria.
-export const camposPorCategoria: Record<string, { chave: string; rotulo: string }[]> = {
-  ervas: [
-    { chave: 'nomes_populares', rotulo: 'Nomes populares' },
-    { chave: 'orixa_linha', rotulo: 'Orixá ou linha' },
-    { chave: 'usos', rotulo: 'Usos' },
-    { chave: 'cuidados', rotulo: 'Cuidados' },
-  ],
-  banhos: [
-    { chave: 'finalidade', rotulo: 'Finalidade' },
-    { chave: 'ervas', rotulo: 'Ervas' },
-    { chave: 'preparo', rotulo: 'Modo de preparo' },
-    { chave: 'quando', rotulo: 'Quando fazer' },
-  ],
+/** O desenho da erva, quando o texto tem um. Os arquivos ficam em public/desenhos. */
+export function desenhoDe(campos: Json) {
+  const nome = (campos as Record<string, string>).desenho
+  return nome ? `/desenhos/${nome}.webp` : null
 }
 
 const NIVEIS: Record<number, string> = {

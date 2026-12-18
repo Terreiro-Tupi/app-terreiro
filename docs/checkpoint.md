@@ -10,7 +10,7 @@ Retrato do que está no ar em <https://app.terreirotupi.com.br>, conferido no si
 |---|---|
 | Páginas abertas, cadastro e login com e-mail e senha | Funcionando |
 | Agenda de giras | Funcionando, com dezembro de 2026 preenchido |
-| Saberes | Pronto para receber textos; nenhum publicado |
+| Saberes | Funcionando, com textos em Banhos, Ervas, Orações e Curimba |
 | Acervo | Só a estrutura: as três partes dizem "Em preparação" |
 
 ## Páginas
@@ -49,10 +49,7 @@ Dias escritos em verde na página Calendário, todo ano:
 
 ### Divisões de Saberes
 
-Amalás, Orientações, Banhos, Ervas, Orações, Curimba e Itãs. Ervas e Banhos têm uma ficha própria, além do texto:
-
-- **Ervas:** nomes populares, orixá ou linha, usos e cuidados.
-- **Banhos:** finalidade, ervas, modo de preparo e quando fazer.
+Amalás, Orientações, Banhos, Ervas, Orações, Curimba e Itãs. Todos os textos têm título, resumo e texto corrido. Cada erva tem também um desenho, acima do texto.
 
 ### Conta
 
@@ -123,7 +120,7 @@ Nove tabelas, todas com as regras de acesso (RLS) ligadas.
 | `perfis` | Nome, situação, cargo e data do aceite de cada pessoa | Sim |
 | `cargos` | Filho, Hierarquia, Pai de santo e Administrador | Sim |
 | `categorias` | As sete divisões de Saberes | Sim |
-| `conteudos` | Textos de Saberes | Sim, ainda vazia |
+| `conteudos` | Textos de Saberes | Sim |
 | `eventos` | Agenda de giras | Sim |
 | `avisos` | Avisos para membros | Sim, ainda vazia |
 | `albuns` e `fotos` | Fotos das giras | Não, falta a tela |
@@ -139,7 +136,7 @@ O visitante sem login só lê `categorias`, `conteudos` e `eventos`, e só o que
 | Resumo e história da casa | `src/paginas/inicio/Sobre.tsx` |
 | Dias dos orixás e das linhas | `src/lib/dias.ts` |
 | Desenho do cartaz | `src/componentes/CartazDoMes.tsx` |
-| Fichas de ervas e banhos | `src/lib/saberes.ts` |
+| Desenhos das ervas | `public/desenhos/` (origem de cada um em [desenhos-das-ervas.md](desenhos-das-ervas.md)) |
 | Partes do Acervo | `src/paginas/Acervo.tsx` |
 | Itens do menu | `src/componentes/Cabecalho.tsx` |
 | Termo de aceite | `src/componentes/TextoConsentimento.tsx` |
@@ -152,6 +149,7 @@ Cuidados:
 - O resumo em `Sobre.tsx` repete dirigentes, endereço e horários por extenso. Ao mudar `casa.ts`, mude lá também.
 - A Política de Privacidade descreve o que o site faz. Ao ligar algo novo que use dados de pessoas (fotos, notificações, outro serviço), atualize o texto e a data.
 - As divisões de Saberes ficam no banco. Para criar ou tirar uma, é preciso uma migração.
+- O desenho de uma erva é escolhido no banco, em `conteudos.campos`: `{"desenho": "alecrim"}` mostra `public/desenhos/alecrim.webp`. O formulário de edição não mexe nisso.
 - Toda mudança no banco é um arquivo novo em `supabase/migrations/`, aplicado com `npx supabase db push --remote`. Arquivo já aplicado não se edita.
 - Depois de mudar tabelas, gere os tipos de novo: `npx supabase gen types typescript --remote --schema public > src/lib/database.types.ts`.
 
@@ -162,10 +160,10 @@ Para rodar no computador, veja o [README](../README.md).
 **Conteúdo da casa**
 
 - História da casa, em Sobre.
-- Primeiros textos de Saberes.
+- Textos de Amalás, Orientações e Itãs.
 - Fotos e vídeos, apostila de pontos e livros, em Acervo.
 - Dias de Caboclos, Boiadeiros e Ciganos, que variam de casa para casa.
-- Foto própria em cada texto. Hoje aparece o emblema da casa.
+- Foto própria em cada texto, na lista de Saberes. Hoje aparece o emblema da casa.
 
 **Acertos**
 

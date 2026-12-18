@@ -6,7 +6,7 @@ import { toast } from 'sonner'
 import { supabase } from '@/lib/supabase'
 import type { Json } from '@/lib/database.types'
 import { usePerfil } from '@/lib/sessao'
-import { camposPorCategoria, nomeDoNivel, useCategorias, useConteudo } from '@/lib/saberes'
+import { nomeDoNivel, useCategorias, useConteudo } from '@/lib/saberes'
 import { traduzirErroDados } from '@/lib/erros'
 import { EditorTexto } from '@/componentes/Editor'
 import { Carregando } from '@/componentes/Guardas'
@@ -15,7 +15,6 @@ import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Textarea } from '@/components/ui/textarea'
 
 type Valores = {
   categoria: string // slug; vazio enquanto a pessoa não escolhe
@@ -23,7 +22,6 @@ type Valores = {
   resumo: string
   nivel: number | null // null enquanto a pessoa não escolhe
   publicar: boolean
-  campos: Record<string, string>
   corpo: JSONContent | null
   corpo_texto: string
 }
@@ -56,7 +54,6 @@ export default function Editar() {
     resumo: c?.resumo ?? '',
     nivel: c?.nivel ?? null,
     publicar: c?.status === 'publicado',
-    campos: (c?.campos ?? {}) as Record<string, string>,
     corpo: (c?.corpo ?? null) as JSONContent | null,
     corpo_texto: c?.corpo_texto ?? '',
   }
@@ -87,7 +84,6 @@ function Formulario({ id, inicial }: { id?: string; inicial: Valores }) {
   }, [alterado])
 
   const categoria = categorias.data?.find((c) => c.slug === v.categoria)
-  const campos = camposPorCategoria[v.categoria] ?? []
 
   const salvar = useMutation({
     mutationFn: async () => {
@@ -96,10 +92,6 @@ function Formulario({ id, inicial }: { id?: string; inicial: Valores }) {
         titulo: v.titulo.trim(),
         resumo: v.resumo.trim() || null,
         nivel: v.nivel!,
-        // Só a ficha da categoria escolhida: ao trocar de categoria, os campos da anterior não ficam escondidos no banco.
-        campos: Object.fromEntries(
-          campos.map((f) => [f.chave, (v.campos[f.chave] ?? '').trim()]).filter(([, valor]) => valor),
-        ) as NonNullable<Json>,
         corpo: (v.corpo_texto.trim() ? v.corpo : null) as Json,
         corpo_texto: v.corpo_texto.trim() || null,
         status: ehAdmin && v.publicar ? 'publicado' : 'rascunho',
@@ -182,16 +174,6 @@ function Formulario({ id, inicial }: { id?: string; inicial: Valores }) {
         <Label htmlFor="resumo">Resumo (aparece na lista)</Label>
         <Input id="resumo" value={v.resumo} onChange={(e) => mudar({ resumo: e.target.value })} />
       </div>
-      {campos.map((f) => (
-        <div key={f.chave} className="grid gap-1.5">
-          <Label htmlFor={f.chave}>{f.rotulo}</Label>
-          <Textarea
-            id={f.chave}
-            value={v.campos[f.chave] ?? ''}
-            onChange={(e) => mudar({ campos: { ...v.campos, [f.chave]: e.target.value } })}
-          />
-        </div>
-      ))}
       <div className="grid gap-1.5">
         <span id="rotulo-texto" className="text-sm font-medium">
           Texto

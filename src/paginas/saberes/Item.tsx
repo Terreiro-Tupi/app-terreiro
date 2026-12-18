@@ -4,7 +4,7 @@ import type { JSONContent } from '@tiptap/react'
 import { toast } from 'sonner'
 import { supabase } from '@/lib/supabase'
 import { useEhAdmin, usePodePublicar } from '@/lib/sessao'
-import { camposPorCategoria, seloDoNivel, useConteudo } from '@/lib/saberes'
+import { desenhoDe, seloDoNivel, useConteudo } from '@/lib/saberes'
 import { traduzirErroDados } from '@/lib/erros'
 import { TextoLeitura } from '@/componentes/Editor'
 import { Carregando } from '@/componentes/Guardas'
@@ -51,8 +51,7 @@ export default function Item() {
     )
 
   const c = item.data
-  const valores = c.campos as Record<string, string>
-  const ficha = (camposPorCategoria[c.categoria?.slug ?? ''] ?? []).filter((f) => valores[f.chave])
+  const desenho = desenhoDe(c.campos)
 
   return (
     <article className="flex flex-col gap-4 p-4">
@@ -70,15 +69,9 @@ export default function Item() {
         </div>
       )}
       {c.resumo && <p className="text-lg">{c.resumo}</p>}
-      {ficha.length > 0 && (
-        <dl className="grid gap-x-4 gap-y-1 rounded-lg border p-3 sm:grid-cols-[12rem_1fr] sm:gap-y-2">
-          {ficha.map((f) => (
-            <div key={f.chave} className="contents">
-              <dt className="font-medium">{f.rotulo}</dt>
-              <dd className="mb-2 wrap-anywhere whitespace-pre-line sm:mb-0">{valores[f.chave]}</dd>
-            </div>
-          ))}
-        </dl>
+      {desenho && (
+        // Altura fixa: o texto não pula quando o desenho chega.
+        <img src={desenho} alt={`Desenho de ${c.titulo}`} className="my-2 h-72 max-w-full self-center object-contain" />
       )}
       {/* A key troca quando o item é salvo: sem ela, o leitor continuaria mostrando o texto antigo. */}
       {c.corpo && <TextoLeitura key={c.atualizado_em} conteudo={c.corpo as JSONContent} />}
