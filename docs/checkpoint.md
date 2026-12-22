@@ -1,6 +1,6 @@
 # Checkpoint do site
 
-Retrato do que está no ar em <https://app.terreirotupi.com.br>, conferido no site e no banco em 15/12/2026.
+Retrato do que está no ar em <https://app.terreirotupi.com.br>, conferido no site e no banco em 21/12/2026.
 
 ## Resumo
 
@@ -10,8 +10,10 @@ Retrato do que está no ar em <https://app.terreirotupi.com.br>, conferido no si
 |---|---|
 | Páginas abertas, cadastro e login com e-mail e senha | Funcionando |
 | Agenda de giras | Funcionando, com dezembro de 2026 preenchido |
-| Saberes | Funcionando, com textos em Banhos, Ervas, Orações e Curimba |
+| Saberes | Funcionando, com 75 textos abertos a todos |
 | Acervo | Só a estrutura: as três partes dizem "Em preparação" |
+| Sobre | No ar; a parte "Nossa história" diz "Em preparação" |
+| Avisos | Funcionando, sem nenhum aviso publicado |
 
 ## Páginas
 
@@ -47,9 +49,21 @@ Dias escritos em verde na página Calendário, todo ano:
 | Nanã 26/07 · Obaluaê 16/08 · Xangô 30/09 | Exus 13/06 |
 | Iansã 04/12 · Oxum 08/12 · Oxalá 25/12 | Erês 27/09 |
 
-### Divisões de Saberes
+### Saberes
 
-Amalás, Orientações, Banhos, Ervas, Orações, Curimba e Itãs. Todos os textos têm título, resumo e texto corrido. Cada erva tem também um desenho, acima do texto.
+| Divisão | Textos | O que tem |
+|---|---|---|
+| Amalás | 0 | Aparece como "Em preparação" |
+| Orientações | 0 | Aparece como "Em preparação" |
+| Banhos | 8 | Como fazer um banho de ervas, banhos dos Orixás, banhos das linhas e cinco banhos prontos: sete ervas, abertura espiritual, clarear a mente, amor e prosperidade |
+| Ervas | 32 | A relação da casa, Orixá por Orixá, e uma página para cada uma das 31 ervas, com desenho |
+| Orações | 7 | Ave Maria, Pai Nosso, Prece de Cáritas, Anjo da Guarda, Ogum (São Jorge) e duas de São Francisco |
+| Curimba | 28 | Os pontos da casa, separados por Orixá e por linha, e os da abertura, do passe, do Obi e do fechamento |
+| Itãs | 10 | Uma página para cada um dos nove Orixás da casa, com 44 histórias ao todo e o desenho do Orixá, clarinho, atrás do texto, e uma página que explica o que são os itãs. Só Ogum já tem desenho. **Em rascunho:** abrem a todos quando o código for publicado |
+
+Todo texto tem título, resumo e texto corrido. Na lista, cada cartão mostra o emblema da casa.
+
+Nos textos de pontos, cada ponto tem um título: o nome da entidade ou, quando o ponto não é de uma entidade, o primeiro verso.
 
 ### Conta
 
@@ -90,6 +104,31 @@ Os botões de criar e editar eventos ficam no próprio cartaz, para quem pode pu
 - **Conta bloqueada** vê só o que um visitante vê.
 
 Essas regras valem no banco, e não apenas na tela: mesmo um pedido feito por fora do site é recusado.
+
+## Como os textos são escritos
+
+- **A casa manda.** Os documentos da casa valem mais do que qualquer livro ou site. Na dúvida, o texto fica como está no documento.
+- **Linguagem simples.** Texto corrido e curto, sem ficha em forma de tabela.
+- **Orações:** só se corrige a ortografia. As palavras não mudam.
+- **Pontos:** a letra segue o documento da casa daquele momento. Um ponto que faz parte de mais de um texto aparece com a letra completa em cada um, sem "ver em outro lugar".
+- **Combinações de ervas:** só entram com fonte confiável e sempre em número ímpar.
+- **Fontes:** não aparecem nas ervas nem nos banhos. A tabela abaixo guarda de onde veio cada assunto.
+- **Cuidados:** o aviso aparece só nas ervas em que o risco é real.
+- **Banho de cabeça:** só com a orientação da casa.
+- **Itãs:** só os Orixás da casa como personagens principais (Oxalá, Oxóssi, Ogum, Iemanjá, Xangô, Oxum, Iansã, Nanã e Obaluaê). As histórias são recontadas com palavras nossas, nunca copiadas do livro, e deixam de fora violência sexual e sacrifício de animais. A fonte não aparece no site por enquanto: a casa vai decidir como citar. As histórias não têm imagem: cada página tem só o desenho do seu Orixá atrás do texto, na tinta dos desenhos das ervas.
+- **Nomes de pessoas:** só os dos dirigentes.
+
+| Assunto | De onde vem |
+|---|---|
+| Relação das ervas por Orixá, orações e pontos | Documentos da casa |
+| Modo de fazer o banho | Orientação da casa |
+| Uso de cada erva | Livro *Ervas e benzimentos*, de Fábio Dantas (Planeta, 2023), e o estudo *As ervas e as plantas no Terreiro do Pai Maneco* |
+| Banhos prontos | O mesmo livro e *Ervas: a vida através das folhas*, de Mãe Manu da Oxum (IdeiaSUS, Fiocruz) |
+| Ervas das linhas | Estudo do Terreiro do Pai Maneco |
+| Cuidados na gestação | Material de Gisele Damian Antonio para a Rede Cegonha |
+| Desenhos das ervas | Gravuras de uso livre, listadas em [desenhos-das-ervas.md](desenhos-das-ervas.md) |
+| Itãs | Livro *Mitologia dos Orixás*, de Reginaldo Prandi (Companhia das Letras, 2001) |
+| Desenhos dos Orixás | Imagens enviadas por quem cuida do site, passadas para traço na tinta das ervas |
 
 ## Visual
 
@@ -137,6 +176,7 @@ O visitante sem login só lê `categorias`, `conteudos` e `eventos`, e só o que
 | Dias dos orixás e das linhas | `src/lib/dias.ts` |
 | Desenho do cartaz | `src/componentes/CartazDoMes.tsx` |
 | Desenhos das ervas | `public/desenhos/` (origem de cada um em [desenhos-das-ervas.md](desenhos-das-ervas.md)) |
+| Desenhos dos Orixás | `public/desenhos/orixas/` |
 | Partes do Acervo | `src/paginas/Acervo.tsx` |
 | Itens do menu | `src/componentes/Cabecalho.tsx` |
 | Termo de aceite | `src/componentes/TextoConsentimento.tsx` |
@@ -150,23 +190,40 @@ Cuidados:
 - A Política de Privacidade descreve o que o site faz. Ao ligar algo novo que use dados de pessoas (fotos, notificações, outro serviço), atualize o texto e a data.
 - As divisões de Saberes ficam no banco. Para criar ou tirar uma, é preciso uma migração.
 - O desenho de uma erva é escolhido no banco, em `conteudos.campos`: `{"desenho": "alecrim"}` mostra `public/desenhos/alecrim.webp`. O formulário de edição não mexe nisso.
-- Toda mudança no banco é um arquivo novo em `supabase/migrations/`, aplicado com `npx supabase db push --remote`. Arquivo já aplicado não se edita.
+- O desenho atrás do texto, como o do Orixá nos itãs, também fica em `conteudos.campos`: `{"fundo": "orixas/ogum"}` mostra `public/desenhos/orixas/ogum.webp`. O formulário de edição não mexe nisso.
+- Erva nova criada pelo site fica sem desenho até alguém pôr o arquivo na pasta e o nome no banco.
+- O material original da casa e as cópias dos textos ficam nas pastas `CURIMBA TERREIRO/` e `conteudo/`, só no computador de trabalho. Elas não vão para o GitHub, porque o repositório é público.
+- Toda mudança na estrutura do banco é um arquivo novo em `supabase/migrations/`, aplicado com `npx supabase db push --remote`. Arquivo já aplicado não se edita.
 - Depois de mudar tabelas, gere os tipos de novo: `npx supabase gen types typescript --remote --schema public > src/lib/database.types.ts`.
 
 Para rodar no computador, veja o [README](../README.md).
 
 ## O que falta
 
+**Com prazo**
+
+- **Agenda de janeiro:** o banco só tem as giras de dezembro de 2026. A partir de 01/01, a agenda aparece vazia se janeiro não for preenchido.
+
 **Conteúdo da casa**
 
 - História da casa, em Sobre.
-- Textos de Amalás, Orientações e Itãs.
+- Textos de Amalás e Orientações.
 - Fotos e vídeos, apostila de pontos e livros, em Acervo.
 - Dias de Caboclos, Boiadeiros e Ciganos, que variam de casa para casa.
-- Foto própria em cada texto, na lista de Saberes. Hoje aparece o emblema da casa.
+- Uso das 15 ervas que estão na relação da casa, mas ainda não têm página, como alevante, avenca, goiabeira e arnica.
+
+**Perguntas para a casa**
+
+- Quais ervas usar para Nanã, Omolu, Erês, Baianos, Malandros, Marinheiros e Ciganos?
+- A erva-cidreira da casa é a melissa, que está desenhada, ou a de arbusto?
+- Entram os três banhos do livro com número par de ervas (meditação, estimular a mente e acalmar criança)?
+- Estes pontos estão na linha certa: "Orixá chegou", "Foi na beira de um cais", "Dona 7", "Sete Catacumbas" e "O povo queria matar uma mulher"?
+- Quando a apostila indica um toque, ele vale também para os pontos seguintes?
 
 **Acertos**
 
 - **Entrar com Google:** o site não oferece. Para oferecer, falta cadastrar no painel do Google o endereço de retorno `https://qartummeuozkeilgkicn.supabase.co/auth/v1/callback`, publicar o app lá e pôr o botão em `src/paginas/Entrar.tsx`.
 - **Termo de aceite:** diz que as fotos são "para uso exclusivo dos membros". Precisa mudar antes da primeira foto aberta no Acervo.
+- **Cópia de segurança:** existe cópia dos textos, mas ainda não do banco inteiro.
+- **Cartões de Saberes:** mostram o emblema da casa. Dá para usar o desenho de cada erva no lugar.
 - **Endereço sem `app.`:** `terreirotupi.com.br` e `www` não abrem. Falta o redirecionamento na Cloudflare.

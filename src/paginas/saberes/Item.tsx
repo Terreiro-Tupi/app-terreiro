@@ -4,7 +4,7 @@ import type { JSONContent } from '@tiptap/react'
 import { toast } from 'sonner'
 import { supabase } from '@/lib/supabase'
 import { useEhAdmin, usePodePublicar } from '@/lib/sessao'
-import { desenhoDe, seloDoNivel, useConteudo } from '@/lib/saberes'
+import { desenhoDe, fundoDe, seloDoNivel, useConteudo } from '@/lib/saberes'
 import { traduzirErroDados } from '@/lib/erros'
 import { TextoLeitura } from '@/componentes/Editor'
 import { Carregando } from '@/componentes/Guardas'
@@ -52,9 +52,16 @@ export default function Item() {
 
   const c = item.data
   const desenho = desenhoDe(c.campos)
+  const fundo = fundoDe(c.campos)
 
   return (
-    <article className="flex flex-col gap-4 p-4">
+    <article className="relative isolate flex flex-col gap-4 p-4">
+      {fundo && (
+        // O desenho fica atrás do texto, clarinho, e acompanha a leitura enquanto a página rola.
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+          <img src={fundo} alt="" decoding="async" className="sticky top-20 h-[calc(100svh-6rem)] w-full object-contain opacity-15" />
+        </div>
+      )}
       <Link
         to="/saberes"
         className="self-start text-sm text-muted-foreground hover:underline"

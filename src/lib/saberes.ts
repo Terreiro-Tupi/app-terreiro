@@ -8,6 +8,13 @@ export function desenhoDe(campos: Json) {
   return nome ? `/desenhos/${nome}.webp` : null
 }
 
+/** O desenho que fica atrás do texto, como o do Orixá em cada página de itãs: `{"fundo": "orixas/ogum"}` mostra
+ *  public/desenhos/orixas/ogum.webp. */
+export function fundoDe(campos: Json) {
+  const nome = (campos as Record<string, string> | null)?.fundo
+  return nome ? `/desenhos/${nome}.webp` : null
+}
+
 const NIVEIS: Record<number, string> = {
   0: 'Aberto (visitantes também)',
   1: 'Nível 1 (todos os filhos)',
