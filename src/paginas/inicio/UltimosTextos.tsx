@@ -25,24 +25,26 @@ export default function UltimosTextos() {
   if (!textos.data?.length) return null
 
   return (
-    <section id="textos" className="mx-auto max-w-5xl px-4 py-16">
-      <h2 className="mb-10 text-center text-4xl font-bold">Últimos textos</h2>
-      <div className="flex flex-col divide-y">
-        {textos.data.map((t) => (
-          <article key={t.id} className="flex flex-col gap-2 py-8 first:pt-0">
-            <p className="text-sm text-muted-foreground">
-              {t.categoria?.nome} · {dataCurta(t.criado_em)}
-            </p>
-            <h3 className="text-2xl leading-snug font-bold wrap-anywhere">
-              <Link to={`/saberes/${t.id}`} className="hover:underline">
-                {t.titulo}
-              </Link>
-            </h3>
-            {(t.resumo || t.corpo_texto) && (
-              <p className="leading-relaxed wrap-anywhere">{t.resumo || trecho(t.corpo_texto!)}</p>
-            )}
-          </article>
-        ))}
+    <section id="textos" className="py-24 lg:py-32">
+      <div className="moldura flex flex-col gap-10">
+        <h2 className="font-heading text-section font-bold tracking-display">Últimos textos</h2>
+        <ol className="grid gap-x-8 gap-y-10 md:grid-cols-3">
+          {textos.data.map((t) => (
+            <li key={t.id} className="flex flex-col gap-2 border-t border-rule pt-6">
+              <p className="text-sm text-ink-3">
+                {t.categoria?.nome} · {dataCurta(t.criado_em)}
+              </p>
+              <h3 className="font-heading text-title font-bold wrap-break-word">
+                <Link to={`/saberes/${t.id}`} className="underline-offset-4 hover:underline">
+                  {t.titulo}
+                </Link>
+              </h3>
+              {(t.resumo || t.corpo_texto) && (
+                <p className="max-w-[60ch] text-ink-2 wrap-break-word">{t.resumo || trecho(t.corpo_texto!)}</p>
+              )}
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )

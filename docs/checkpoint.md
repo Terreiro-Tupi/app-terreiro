@@ -21,8 +21,8 @@ Retrato do que está no ar em <https://app.terreirotupi.com.br>, conferido no si
 
 | Endereço | O que mostra |
 |---|---|
-| `/` | Página única: selo e nome da casa, **Sobre**, agenda de giras do mês, **Últimos textos** e **Como chegar** (mapa) |
-| `/calendario` | O cartaz da agenda, com as giras e os dias dos orixás e das linhas |
+| `/` | Página única: primeira tela com o nome da casa, os dias das giras e o selo grande; **Sobre**; agenda de giras do mês; **Últimos textos** e **Como chegar** (mapa) |
+| `/calendario` | Título "Calendário" e o cartaz da agenda, com as giras e os dias dos orixás e das linhas |
 | `/saberes` | Textos separados por divisão, com um mini menu para ver todas ou só uma |
 | `/saberes/:id` | Leitura de um texto |
 | `/acervo` | Giras externas, Apostila de pontos e Livros |
@@ -33,11 +33,13 @@ Detalhes que valem para todas:
 - **Menu:** Início, Sobre, Calendário, Saberes, Acervo e Login/Cadastro. Início e Sobre deslizam até a parte certa da página principal; os outros abrem páginas próprias.
 - **Últimos textos** mostra os três mais novos e só aparece quando há texto publicado.
 - **Mapa** aparece só na página principal.
+- **Rodapé** verde, igual ao cabeçalho: nome da casa, Instagram e Política de Privacidade.
 
 ### Agenda de giras
 
 - Tem o desenho do cartaz mensal da casa e mostra sempre o mês atual. Os meses seguintes aparecem embaixo quando já têm algum evento.
 - Os horários de costume ficam no alto das colunas: quarta e sexta às 19:30, sábado às 16:00. Um evento em outro horário mostra a própria hora.
+- Em tela estreita (celular), o cartaz vira uma lista com os dias que têm gira, evento ou dia de orixá, e os horários de costume no alto.
 - Evento gravado às 00:00 significa "horário não informado".
 - Local e descrição do evento, quando existem, aparecem abaixo do cartaz.
 
@@ -61,7 +63,7 @@ Dias escritos em verde na página Calendário, todo ano:
 | Curimba | 28 | Os pontos da casa, separados por Orixá e por linha, e os da abertura, do passe, do Obi e do fechamento |
 | Itãs | 10 | Uma página para cada um dos nove Orixás da casa, com 44 histórias ao todo e o desenho do Orixá, clarinho, atrás do texto, e uma página que explica o que são os itãs. Só Ogum já tem desenho. **Em rascunho:** abrem a todos quando o código for publicado |
 
-Todo texto tem título, resumo e texto corrido. Na lista, cada cartão mostra o emblema da casa.
+Todo texto tem título, resumo e texto corrido. Na lista, os textos com desenho (as ervas e, quando publicados, os Orixás dos itãs) aparecem em grade com o próprio desenho; os outros, numa lista de títulos. Em "Todos", as divisões ainda vazias ficam no fim, numa linha cada. Na leitura, o alto da página mostra o caminho (Saberes › divisão) e, nas ervas, o desenho fica ao lado do texto.
 
 Nos textos de pontos, cada ponto tem um título: o nome da entidade ou, quando o ponto não é de uma entidade, o primeiro verso.
 
@@ -132,11 +134,13 @@ Essas regras valem no banco, e não apenas na tela: mesmo um pedido feito por fo
 
 ## Visual
 
-- **Cor:** verde oliva `#4b5a28` no cabeçalho, nos botões e nas marcações.
+- **Cor:** verde oliva `#4b5a28` no cabeçalho, no rodapé, nos botões e nas marcações. O fundo e os cinzas têm um toque do mesmo verde, no lugar do branco puro.
 - **Letras:** Lora nos títulos e Nunito Sans nos textos. O cartaz usa Glacial Indifference e Open Sans.
-- **Logo:** selo completo no início, desenho central no cabeçalho, e arco com espadas no ícone da aba.
+- **Logo:** selo completo na primeira tela do início, desenho central no cabeçalho e no rodapé, e arco com espadas no ícone da aba.
+- **Tecla Tab:** quem navega pelo teclado vê um contorno verde no que está selecionado (branco sobre o verde).
+- **Regras:** as cores, letras e medidas ficam em `src/tokens.css`, e as regras do visual em [design.md](../design.md). As primeiras linhas de `src/index.css` registram as decisões do redesenho (Hallmark).
 
-O site foi desenhado para o computador. No celular, o cabeçalho vira um botão de menu, mas as páginas não têm desenho próprio para telas pequenas.
+As páginas abertas funcionam no computador e no celular. A parte de quem entrou não tem desenho próprio para telas pequenas.
 
 ## Como funciona por dentro
 
@@ -173,6 +177,7 @@ O visitante sem login só lê `categorias`, `conteudos` e `eventos`, e só o que
 |---|---|
 | Dirigentes, endereço, Instagram, horários e ponto do mapa | `src/lib/casa.ts` |
 | Resumo e história da casa | `src/paginas/inicio/Sobre.tsx` |
+| Primeira tela do início (nome e dias das giras) | `src/paginas/inicio/Inicio.tsx` |
 | Dias dos orixás e das linhas | `src/lib/dias.ts` |
 | Desenho do cartaz | `src/componentes/CartazDoMes.tsx` |
 | Desenhos das ervas | `public/desenhos/` (origem de cada um em [desenhos-das-ervas.md](desenhos-das-ervas.md)) |
@@ -181,12 +186,12 @@ O visitante sem login só lê `categorias`, `conteudos` e `eventos`, e só o que
 | Itens do menu | `src/componentes/Cabecalho.tsx` |
 | Termo de aceite | `src/componentes/TextoConsentimento.tsx` |
 | Política de Privacidade e e-mail de contato | `src/paginas/Privacidade.tsx` |
-| Cores e letras | `src/index.css` |
+| Cores, letras e tamanhos | `src/tokens.css` (as regras do visual em `design.md`) |
 | Endereços das páginas | `src/App.tsx` |
 
 Cuidados:
 
-- O resumo em `Sobre.tsx` repete dirigentes, endereço e horários por extenso. Ao mudar `casa.ts`, mude lá também.
+- O resumo em `Sobre.tsx` repete dirigentes e endereço por extenso, e a primeira tela em `Inicio.tsx` repete o nome da casa (quebrado em quatro linhas) e os horários. Ao mudar `casa.ts`, mude lá também.
 - A Política de Privacidade descreve o que o site faz. Ao ligar algo novo que use dados de pessoas (fotos, notificações, outro serviço), atualize o texto e a data.
 - As divisões de Saberes ficam no banco. Para criar ou tirar uma, é preciso uma migração.
 - O desenho de uma erva é escolhido no banco, em `conteudos.campos`: `{"desenho": "alecrim"}` mostra `public/desenhos/alecrim.webp`. O formulário de edição não mexe nisso.

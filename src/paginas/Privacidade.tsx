@@ -9,7 +9,8 @@ const escrever = <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
  * Google, outro serviço), atualize o texto e a data. Se mudar o uso dos dados, peça também um novo aceite. */
 export default function Privacidade() {
   return (
-    <article className="prose prose-neutral mx-auto max-w-2xl px-4 py-12">
+    <article className="moldura py-12 lg:py-16">
+      <div className="prose prose-casa lg:prose-lg prose-h1:font-heading prose-h1:text-display-s prose-h1:font-bold prose-h1:tracking-display">
       <h1>Política de Privacidade</h1>
       <p className="text-muted-foreground">Última atualização: {ATUALIZADA_EM}</p>
 
@@ -149,6 +150,7 @@ export default function Privacidade() {
         Quando algo mudar, atualizamos esta página e a data no alto. Se mudar a forma de usar os seus dados, pediremos um
         novo aceite a quem tem conta.
       </p>
+      </div>
     </article>
   )
 }

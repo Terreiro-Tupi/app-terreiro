@@ -1,9 +1,21 @@
+/* Hallmark · shape: Marquee Hero (/), Index-First (/saberes), Long Document (/saberes/:id) · genre: editorial · theme: brand · redesign: full
+ * paper: oklch(97.5% 0.008 123) · accent: #4b5a28 · display: Lora · body: Nunito Sans · hero: Stage (/) · nav: kept, a slab in the house olive · footer: a slab in the house olive, the wordmark and two links · signature: the house seal at full size beside the name
+ * axes: light/roman-serif/chromatic-green · posture: Restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, the home keeps the owner's order (name, about, agenda, latest texts, map); the compositions change instead */
+/* Hallmark · hero-review: fix · 4 findings · 3 resolved 1 unresolved (the wordmark hangs left of the column by the owner's request) · finish-review: subagent · 8 findings · 5 resolved 1 partial 2 unresolved (the history placeholder stays by the owner's choice; the reader's pre-wrap stays, verse breaks depend on it) · gap: the legal text keeps its dashes */
+/* Hallmark · waive 37 · four families, the poster's Glacial Indifference and Open Sans · the monthly agenda reproduces the house's printed poster, letters included */
+/* Hallmark · dropped Dias de gira, Dirigentes, Onde fica · 69 names the echo: the three columns repeated the about text; the days moved to the first screen, the Instagram link to the footer */
+/* Hallmark · dropped Agenda do mês · on the calendar page the agenda now carries the visible page title, Calendário, as its h1 */
+/* Hallmark · kept the monthly poster as brand: its uppercase tracked title and day heads reproduce the house's printed poster (67 reports it); on a phone it becomes a list in sentence case */
+/* Hallmark · waive 26b · no aria-disabled anywhere, the home's controls are links · nothing on the home can be disabled, so it has no disabled state to style */
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/lora";
 @import "@fontsource-variable/nunito-sans";
 @import "@fontsource-variable/nunito-sans/wght-italic.css";
+@import "./tokens.css";
+@import "./base.css" layer(base);
 @plugin "@tailwindcss/typography";
 
 /* Arquivos do banco (migrações e tipos gerados) não têm classes CSS: o Tailwind não precisa ler. */
@@ -11,6 +23,14 @@
 @source not "./lib/database.types.ts";
 
 @custom-variant dark (&:is(.dark *));
+
+/* A largura de todas as páginas abertas, a mesma do cabeçalho: o conteúdo começa onde o menu começa. */
+@utility moldura {
+    margin-inline: auto;
+    width: 100%;
+    max-width: var(--container-6xl);
+    padding-inline: --spacing(4);
+}
 
 @theme inline {
     /* Lora nos títulos, Nunito Sans nos textos. O calendário usa as letras do cartaz (CartazDoMes). */
@@ -57,77 +77,59 @@
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: #4b5a28; /* verde oliva da casa: cabeçalho, botões e marcações */
-    --primary-foreground: #ffffff;
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
+    /* Os nomes do shadcn apontam para as cores da casa (tokens.css). */
+    --background: var(--color-paper);
+    --foreground: var(--color-ink);
+    --card: var(--color-paper);
+    --card-foreground: var(--color-ink);
+    --popover: var(--color-paper);
+    --popover-foreground: var(--color-ink);
+    --primary: var(--color-signal); /* verde oliva da casa: cabeçalho, botões e marcações */
+    --primary-foreground: var(--color-signal-ink);
+    --secondary: var(--color-paper-3);
+    --secondary-foreground: var(--color-ink-2);
+    --muted: var(--color-paper-2);
+    --muted-foreground: var(--color-ink-3);
+    --accent: var(--color-paper-3);
+    --accent-foreground: var(--color-ink);
+    --destructive: var(--color-error);
+    --border: var(--color-rule);
+    --input: var(--color-rule);
+    --ring: var(--color-focus);
+    --chart-1: var(--color-paper-3);
+    --chart-2: var(--color-ink-3);
+    --chart-3: var(--color-ink-2);
+    --chart-4: var(--color-signal);
+    --chart-5: var(--color-ink);
     --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+    --sidebar: var(--color-paper-2);
+    --sidebar-foreground: var(--color-ink);
+    --sidebar-primary: var(--color-signal);
+    --sidebar-primary-foreground: var(--color-signal-ink);
+    --sidebar-accent: var(--color-paper-3);
+    --sidebar-accent-foreground: var(--color-ink);
+    --sidebar-border: var(--color-rule);
+    --sidebar-ring: var(--color-focus);
 }
 
-.dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+/* Texto corrido (Saberes e Política de Privacidade) nas cores da casa. Fora das camadas para vencer o prose. */
+.prose-casa {
+    --tw-prose-body: var(--color-ink);
+    --tw-prose-headings: var(--color-ink);
+    --tw-prose-lead: var(--color-ink-2);
+    --tw-prose-links: var(--color-ink);
+    --tw-prose-bold: var(--color-ink);
+    --tw-prose-counters: var(--color-ink-3);
+    --tw-prose-bullets: var(--color-ink-3);
+    --tw-prose-hr: var(--color-rule);
+    --tw-prose-quotes: var(--color-ink);
+    --tw-prose-quote-borders: var(--color-rule);
+    --tw-prose-captions: var(--color-ink-3);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
     }
   body {
     @apply bg-background text-foreground;

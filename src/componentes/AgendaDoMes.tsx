@@ -25,7 +25,8 @@ const mesDe = (data: string | Date) => {
   return d.getFullYear() * 12 + d.getMonth()
 }
 
-export default function AgendaDoMes({ comDiasSagrados = false }: { comDiasSagrados?: boolean }) {
+/** A agenda do mês. Na página Calendário ela é a página inteira e leva o título (h1); no Início é uma parte. */
+export default function AgendaDoMes({ comDiasSagrados = false, titulo }: { comDiasSagrados?: boolean; titulo?: string }) {
   const podePublicar = usePodePublicar()
   const ehAdmin = useEhAdmin()
   const qc = useQueryClient()
@@ -60,11 +61,12 @@ export default function AgendaDoMes({ comDiasSagrados = false }: { comDiasSagrad
   )
 
   return (
-    <section
-      id="agenda"
-      className="mx-auto flex max-w-6xl flex-col gap-12 px-4 py-8"
-    >
-      <h2 className="sr-only">Agenda do mês</h2>
+    <section id="agenda" tabIndex={-1} className="moldura flex scroll-mt-16 flex-col gap-12 py-12 outline-none lg:py-16">
+      {titulo ? (
+        <h1 className="font-heading text-display-s font-bold tracking-display">{titulo}</h1>
+      ) : (
+        <h2 className="sr-only">Agenda do mês</h2>
+      )}
       {podePublicar && (
         <Button className="self-end" onClick={() => setAberto({ modo: 'novo' })}>
           Novo evento
@@ -78,6 +80,7 @@ export default function AgendaDoMes({ comDiasSagrados = false }: { comDiasSagrad
           ano={ano}
           mes={mes}
           comDiasSagrados={comDiasSagrados}
+          tituloDeParte={!titulo}
           eventos={(eventos.data ?? []).filter((e) => mesDe(e.inicio) === ano * 12 + mes)}
           aoAbrir={podePublicar ? (evento) => setAberto({ modo: 'ver', evento }) : undefined}
         />

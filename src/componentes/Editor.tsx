@@ -80,5 +80,5 @@ export function EditorTexto({ inicial, aoMudar, rotuloId }: Props) {
 
 export function TextoLeitura({ conteudo }: { conteudo: JSONContent }) {
   const editor = useEditor({ extensions: extensoes(false), content: conteudo, editable: false })
-  return <EditorContent editor={editor} className="prose prose-neutral max-w-none [&_.ProseMirror>:first-child]:mt-0" />
+  return <EditorContent editor={editor} className="prose prose-casa max-w-none lg:prose-lg [&_.ProseMirror>:first-child]:mt-0" />
 }

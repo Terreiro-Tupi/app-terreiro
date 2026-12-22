@@ -4,19 +4,20 @@ const SECOES = [
   { titulo: 'Livros', texto: 'Livros para leitura e estudo.' },
 ]
 
+/** As partes do acervo, uma por linha. Enquanto uma parte não tem material, a linha diz que está em preparação. */
 export default function Acervo() {
   return (
-    <div className="flex flex-col gap-12 px-4 py-12">
-      <h1 className="text-center text-4xl font-bold">Acervo</h1>
-      {SECOES.map((s) => (
-        <section key={s.titulo} className="flex flex-col gap-4">
-          <div className="border-b-2 border-primary pb-2">
-            <h2 className="text-2xl font-bold">{s.titulo}</h2>
-            <p className="text-muted-foreground">{s.texto}</p>
-          </div>
-          <p className="bg-primary/10 p-8 text-center text-muted-foreground">Em preparação.</p>
-        </section>
-      ))}
+    <div className="moldura flex flex-col gap-10 py-12 lg:py-16">
+      <h1 className="font-heading text-display-s font-bold tracking-display">Acervo</h1>
+      <ul className="border-b border-rule">
+        {SECOES.map((s) => (
+          <li key={s.titulo} className="grid gap-x-8 gap-y-2 border-t border-rule py-8 lg:grid-cols-12 lg:items-baseline">
+            <h2 className="font-heading text-section font-bold tracking-display lg:col-span-5">{s.titulo}</h2>
+            <p className="text-lg text-ink-2 lg:col-span-5">{s.texto}</p>
+            <p className="text-ink-3 lg:col-span-2 lg:text-right">Em preparação.</p>
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }
