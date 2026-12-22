@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { cn } from 'cn'
 import { supabase } from '@/lib/supabase'
 import { usePodePublicar } from '@/lib/sessao'
-import { desenhoDe, fundoDe, seloDoNivel, useCategorias } from '@/lib/saberes'
+import { desenhoDe, seloDoNivel, useCategorias } from '@/lib/saberes'
 import { Carregando } from '@/componentes/Guardas'
 import ErroAoBuscar from '@/componentes/ErroAoBuscar'
 import { Badge } from '@/components/ui/badge'
@@ -69,8 +69,9 @@ export default function Lista() {
           {divisoesNaOrdem(escolhida ? [escolhida] : (categorias.data ?? []), itens.data).map((c) => {
             const textos = itens.data
               .filter((i) => i.categoria_id === c.id)
-              .map((i) => ({ ...i, imagem: desenhoDe(i.campos) ?? fundoDe(i.campos) }))
-            // Os textos com desenho (as ervas, os Orixás) aparecem em grade com o desenho; os outros, em lista.
+              .map((i) => ({ ...i, imagem: desenhoDe(i.campos) }))
+            // Os textos com desenho próprio (as ervas) aparecem em grade com o desenho; os outros, em lista. O desenho de
+            // fundo dos itãs aparece só na página do texto, não aqui.
             const comDesenho = textos.filter((i) => i.imagem)
             const semDesenho = textos.filter((i) => !i.imagem)
 
