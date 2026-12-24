@@ -10,7 +10,7 @@ Retrato do que está no ar em <https://app.terreirotupi.com.br>, conferido no si
 |---|---|
 | Páginas abertas, cadastro e login com e-mail e senha | Funcionando |
 | Agenda de giras | Funcionando, com dezembro de 2026 preenchido |
-| Saberes | Funcionando, com 75 textos abertos a todos |
+| Saberes | Funcionando, com 133 textos abertos a todos |
 | Acervo | Só a estrutura: as três partes dizem "Em preparação" |
 | Sobre | No ar; a parte "Nossa história" diz "Em preparação" |
 | Avisos | Funcionando, sem nenhum aviso publicado |
@@ -58,7 +58,7 @@ Dias escritos em verde na página Calendário, todo ano:
 | Amalás | 0 | Aparece como "Em preparação" |
 | Orientações | 0 | Aparece como "Em preparação" |
 | Banhos | 8 | Como fazer um banho de ervas, banhos dos Orixás, banhos das linhas e cinco banhos prontos: sete ervas, abertura espiritual, clarear a mente, amor e prosperidade |
-| Ervas | 32 | A relação da casa, Orixá por Orixá, e uma página para cada uma das 31 ervas, com desenho |
+| Ervas | 90 | A relação da casa, Orixá por Orixá, e uma página para cada uma de 89 ervas: 44 da relação da casa e 45 de outras fontes da Umbanda, como arruda, canela e louro. 81 têm desenho |
 | Orações | 7 | Ave Maria, Pai Nosso, Prece de Cáritas, Anjo da Guarda, Ogum (São Jorge) e duas de São Francisco |
 | Curimba | 28 | Os pontos da casa, separados por Orixá e por linha, e os da abertura, do passe, do Obi e do fechamento |
 | Itãs | 10 | Uma página para cada um dos nove Orixás da casa, com 44 histórias ao todo e o desenho do Orixá, clarinho, atrás do texto, e uma página que explica o que são os itãs. Só Ogum já tem desenho. **Em rascunho:** abrem a todos quando o código for publicado |
@@ -112,7 +112,8 @@ Essas regras valem no banco, e não apenas na tela: mesmo um pedido feito por fo
 - **A casa manda.** Os documentos da casa valem mais do que qualquer livro ou site. Na dúvida, o texto fica como está no documento.
 - **Linguagem simples.** Texto corrido e curto, sem ficha em forma de tabela.
 - **Orações:** só se corrige a ortografia. As palavras não mudam.
-- **Pontos:** a letra segue o documento da casa daquele momento. Um ponto que faz parte de mais de um texto aparece com a letra completa em cada um, sem "ver em outro lugar".
+- **Pontos:** a letra segue o documento da casa daquele momento. Um ponto que faz parte de mais de um texto aparece com a letra completa em cada um, sem "ver em outro lugar". As saudações às entidades ("Salve…", "Laroiê…") não entram, nem na descida, na subida, na abertura ou no fechamento. Os "Pontos de…" não têm resumo na lista; só os textos do ritual (Abertura, Fechamento, Obi, Pajelança e Passe) têm.
+- **Ervas de fora da relação da casa:** vêm de livros e estudos da Umbanda (tabela abaixo) e trazem o Orixá com que costumam ser ligadas. Erva sem nada escrito na Umbanda entra só com a informação da planta. Nada de planetas, deuses de outras religiões ou feitiços.
 - **Combinações de ervas:** só entram com fonte confiável e sempre em número ímpar.
 - **Fontes:** não aparecem nas ervas nem nos banhos. A tabela abaixo guarda de onde veio cada assunto.
 - **Cuidados:** o aviso aparece só nas ervas em que o risco é real.
@@ -125,6 +126,8 @@ Essas regras valem no banco, e não apenas na tela: mesmo um pedido feito por fo
 | Relação das ervas por Orixá, orações e pontos | Documentos da casa |
 | Modo de fazer o banho | Orientação da casa |
 | Uso de cada erva | Livro *Ervas e benzimentos*, de Fábio Dantas (Planeta, 2023), e o estudo *As ervas e as plantas no Terreiro do Pai Maneco* |
+| Ervas de fora da relação da casa, com o Orixá de cada uma | Os mesmos dois, a cartilha *Ervas: a vida através das folhas*, de Mãe Manu da Oxum (IdeiaSUS, Fiocruz), e o artigo *Plantas utilizadas em rituais afro-brasileiros no Estado do Rio de Janeiro*, de Guedes e outros (*Rodriguésia* 37(63), 1985) |
+| Descrição e cuidados de algumas plantas | *Herbologia Mágica*, de Tânia Gori (Alfabeto, 2020), só a parte da planta, sem a parte mágica |
 | Banhos prontos | O mesmo livro e *Ervas: a vida através das folhas*, de Mãe Manu da Oxum (IdeiaSUS, Fiocruz) |
 | Ervas das linhas | Estudo do Terreiro do Pai Maneco |
 | Cuidados na gestação | Material de Gisele Damian Antonio para a Rede Cegonha |
@@ -215,11 +218,14 @@ Para rodar no computador, veja o [README](../README.md).
 - Textos de Amalás e Orientações.
 - Fotos e vídeos, apostila de pontos e livros, em Acervo.
 - Dias de Caboclos, Boiadeiros e Ciganos, que variam de casa para casa.
-- Uso das 15 ervas que estão na relação da casa, mas ainda não têm página, como alevante, avenca, goiabeira e arnica.
+- Desenho de 8 ervas que não têm gravura antiga de uso livre: araçá, ipê-amarelo, arnica, macela, picão-preto, espinheira-santa, jurubeba e chapéu-de-couro. Dá para fazer a partir de uma imagem enviada pela casa, como nos Orixás.
 
 **Perguntas para a casa**
 
 - Quais ervas usar para Nanã, Omolu, Erês, Baianos, Malandros, Marinheiros e Ciganos?
+- Que planta é o lírio-da-cachoeira de Xangô? É a única erva da relação ainda sem página.
+- A ameixeira de Xangô é a ameixeira-amarela (nêspera)? O texto ficou assim, pelo estudo do Pai Maneco.
+- A arnica de Oxum é a arnica-brasileira, de flores amarelas em cacho?
 - A erva-cidreira da casa é a melissa, que está desenhada, ou a de arbusto?
 - Entram os três banhos do livro com número par de ervas (meditação, estimular a mente e acalmar criança)?
 - Estes pontos estão na linha certa: "Orixá chegou", "Foi na beira de um cais", "Dona 7", "Sete Catacumbas" e "O povo queria matar uma mulher"?
