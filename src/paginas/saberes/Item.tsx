@@ -61,8 +61,13 @@ export default function Item() {
     <div className="relative isolate">
       {fundo && (
         // O desenho fica atrás do texto, clarinho, e acompanha a leitura enquanto a página rola.
+        // As colunas são as mesmas do artigo abaixo: o centro do desenho é o centro do texto, não o da página.
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <img src={fundo} alt="" decoding="async" className="sticky top-20 h-[calc(100svh-6rem)] w-full object-contain opacity-15" />
+          <div className="moldura h-full gap-x-8 lg:grid lg:grid-cols-12">
+            <div className="h-full lg:col-span-8 lg:max-w-[68ch]">
+              <img src={fundo} alt="" decoding="async" className="sticky top-20 h-[calc(100svh-6rem)] w-full object-contain opacity-15" />
+            </div>
+          </div>
         </div>
       )}
       <div className="moldura flex flex-col gap-8 py-10 lg:py-14">

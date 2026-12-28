@@ -10,7 +10,7 @@ Retrato do que está no ar em <https://app.terreirotupi.com.br>, conferido no si
 |---|---|
 | Páginas abertas, cadastro e login com e-mail e senha | Funcionando |
 | Agenda de giras | Funcionando, com dezembro de 2026 preenchido |
-| Saberes | Funcionando, com 133 textos abertos a todos |
+| Saberes | Funcionando, com 125 textos abertos a todos |
 | Acervo | Só a estrutura: as três partes dizem "Em preparação" |
 | Sobre | No ar; a parte "Nossa história" diz "Em preparação" |
 | Avisos | Funcionando, sem nenhum aviso publicado |
@@ -58,7 +58,7 @@ Dias escritos em verde na página Calendário, todo ano:
 | Amalás | 0 | Aparece como "Em preparação" |
 | Orientações | 0 | Aparece como "Em preparação" |
 | Banhos | 8 | Como fazer um banho de ervas, banhos dos Orixás, banhos das linhas e cinco banhos prontos: sete ervas, abertura espiritual, clarear a mente, amor e prosperidade |
-| Ervas | 90 | A relação da casa, Orixá por Orixá, e uma página para cada uma de 89 ervas: 44 da relação da casa e 45 de outras fontes da Umbanda, como arruda, canela e louro. 81 têm desenho |
+| Ervas | 82 | A relação da casa, Orixá por Orixá, e uma página para cada uma de 81 ervas, todas com desenho: 41 da relação da casa e 40 de outras fontes da Umbanda, como arruda, canela e louro. Outras 8 estão guardadas como rascunho até ter desenho |
 | Orações | 7 | Ave Maria, Pai Nosso, Prece de Cáritas, Anjo da Guarda, Ogum (São Jorge) e duas de São Francisco |
 | Curimba | 28 | Os pontos da casa, separados por Orixá e por linha, e os da abertura, do passe, do Obi e do fechamento |
 | Itãs | 10 | Uma página para cada um dos nove Orixás da casa, com 44 histórias ao todo e o desenho do Orixá, clarinho, atrás do texto, e uma página que explica o que são os itãs. Só Ogum já tem desenho. **Em rascunho:** abrem a todos quando o código for publicado |
@@ -218,7 +218,7 @@ Para rodar no computador, veja o [README](../README.md).
 - Textos de Amalás e Orientações.
 - Fotos e vídeos, apostila de pontos e livros, em Acervo.
 - Dias de Caboclos, Boiadeiros e Ciganos, que variam de casa para casa.
-- Desenho de 8 ervas que não têm gravura antiga de uso livre: araçá, ipê-amarelo, arnica, macela, picão-preto, espinheira-santa, jurubeba e chapéu-de-couro. Dá para fazer a partir de uma imagem enviada pela casa, como nos Orixás.
+- Desenho de 8 ervas que não têm gravura antiga de uso livre: araçá, ipê-amarelo, arnica, macela, picão-preto, espinheira-santa, jurubeba e chapéu-de-couro. Dá para fazer a partir de uma imagem enviada pela casa, como nos Orixás. Enquanto isso, elas ficam como rascunho, fora do site, e sem link nas outras páginas.
 
 **Perguntas para a casa**
 
