@@ -63,7 +63,7 @@ Dias escritos em verde na página Calendário, todo ano:
 | Curimba | 28 | Os pontos da casa, separados por Orixá e por linha, e os da abertura, do passe, do Obi e do fechamento |
 | Itãs | 10 | Uma página para cada um dos nove Orixás da casa, com 44 histórias ao todo e o desenho do Orixá, clarinho, atrás do texto, e uma página que explica o que são os itãs. **Em rascunho:** abrem a todos quando a casa conferir e mandar publicar |
 
-Todo texto tem título, resumo e texto corrido. Na lista, os textos com desenho (as ervas e, quando publicados, os Orixás dos itãs) aparecem em grade com o próprio desenho; os outros, numa lista de títulos. Em "Todos", as divisões ainda vazias ficam no fim, numa linha cada. Na leitura, o alto da página mostra o caminho (Saberes › divisão) e, nas ervas, o desenho fica ao lado do texto.
+Todo texto tem título, resumo e texto corrido, menos os da Curimba, que ficam só com o título. Na lista, os textos com desenho (as ervas e, quando publicados, os Orixás dos itãs) aparecem em grade com o próprio desenho; os outros, numa lista de títulos. Em "Todos", as divisões ainda vazias ficam no fim, numa linha cada. Na leitura, o alto da página mostra o caminho (Saberes › divisão) e, nas ervas, o desenho fica ao lado do texto.
 
 Nos textos de pontos, cada ponto tem um título: o nome da entidade ou, quando o ponto não é de uma entidade, o primeiro verso.
 
@@ -112,7 +112,7 @@ Essas regras valem no banco, e não apenas na tela: mesmo um pedido feito por fo
 - **A casa manda.** Os documentos da casa valem mais do que qualquer livro ou site. Na dúvida, o texto fica como está no documento.
 - **Linguagem simples.** Texto corrido e curto, sem ficha em forma de tabela.
 - **Orações:** só se corrige a ortografia. As palavras não mudam.
-- **Pontos:** a letra segue o documento da casa daquele momento. Um ponto que faz parte de mais de um texto aparece com a letra completa em cada um, sem "ver em outro lugar". As saudações às entidades ("Salve…", "Laroiê…") não entram, nem na descida, na subida, na abertura ou no fechamento. Os "Pontos de…" não têm resumo na lista; só os textos do ritual (Abertura, Fechamento, Obi, Pajelança e Passe) têm.
+- **Pontos:** a letra segue o documento da casa daquele momento. Um ponto que faz parte de mais de um texto aparece com a letra completa em cada um, sem "ver em outro lugar". As saudações às entidades ("Salve…", "Laroiê…") não entram, nem na descida, na subida, na abertura ou no fechamento. Na lista da Curimba aparece só o nome, sem resumo embaixo, em todos os textos.
 - **Ervas de fora da relação da casa:** vêm de livros e estudos da Umbanda (tabela abaixo) e trazem o Orixá com que costumam ser ligadas. Erva sem nada escrito na Umbanda entra só com a informação da planta. Nada de planetas, deuses de outras religiões ou feitiços.
 - **Combinações de ervas:** só entram com fonte confiável e sempre em número ímpar.
 - **Fontes:** não aparecem nas ervas nem nos banhos. A tabela abaixo guarda de onde veio cada assunto.
