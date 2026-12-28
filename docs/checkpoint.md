@@ -61,7 +61,7 @@ Dias escritos em verde na página Calendário, todo ano:
 | Ervas | 82 | A relação da casa, Orixá por Orixá, e uma página para cada uma de 81 ervas, todas com desenho: 41 da relação da casa e 40 de outras fontes da Umbanda, como arruda, canela e louro. Outras 8 estão guardadas como rascunho até ter desenho |
 | Orações | 7 | Ave Maria, Pai Nosso, Prece de Cáritas, Anjo da Guarda, Ogum (São Jorge) e duas de São Francisco |
 | Curimba | 28 | Os pontos da casa, separados por Orixá e por linha, e os da abertura, do passe, do Obi e do fechamento |
-| Itãs | 10 | Uma página para cada um dos nove Orixás da casa, com 44 histórias ao todo e o desenho do Orixá, clarinho, atrás do texto, e uma página que explica o que são os itãs. Só Ogum já tem desenho. **Em rascunho:** abrem a todos quando o código for publicado |
+| Itãs | 10 | Uma página para cada um dos nove Orixás da casa, com 44 histórias ao todo e o desenho do Orixá, clarinho, atrás do texto, e uma página que explica o que são os itãs. Ogum, Oxóssi e Iansã já têm desenho. **Em rascunho:** abrem a todos quando o código for publicado |
 
 Todo texto tem título, resumo e texto corrido. Na lista, os textos com desenho (as ervas e, quando publicados, os Orixás dos itãs) aparecem em grade com o próprio desenho; os outros, numa lista de títulos. Em "Todos", as divisões ainda vazias ficam no fim, numa linha cada. Na leitura, o alto da página mostra o caminho (Saberes › divisão) e, nas ervas, o desenho fica ao lado do texto.
 
